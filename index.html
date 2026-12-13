@@ -236,7 +236,7 @@ function examples(){const at=n=>{const d=today();d.setDate(d.getDate()+n);return
 function picker(){const row=el('div','themes');for(const k of Object.keys(THEMES)){const lock=!pro&&k!=='plain',b=button(lock?'🔒':'',()=>{if(lock)return proScreen();setTheme(k);home();},'dot');b.style.background=THEMES[k].color;b.setAttribute('aria-label',t('themes')[k]);b.setAttribute('aria-pressed',k===theme);row.append(b);}row.append(el('span','muted',t('themes')[theme]));return row;}
 function store(){localStorage.pending=JSON.stringify(pending);localStorage.items=JSON.stringify(items);localStorage.saved=JSON.stringify(saved);}
 function summary(cls,label,value){const c=el('div','card '+cls);c.append(el('div',null,label),el('div','big',value));return c;}
-let filter=null,view='list',shown=null,picked=null;
+let filter='sub',view='list',shown=null,picked=null;
 function tabs(){const row=el('div','tabs');for(const[v,k]of[['list','listTab'],['cal','calTab']]){const b=button(t(k),()=>{view=v;home();});b.setAttribute('aria-pressed',view===v);row.append(b);}row.append(button(pro?'⭐ Pro ✓':'⭐ Pro',proScreen,'probtn'));return row;}
 // all dates of one record between two days
 function occurrences(x,from,to){const base=new Date(x.date+'T00:00');if(x.type!=='sub')return base>=from&&base<=to?[base]:[];
@@ -263,7 +263,7 @@ function monthView(){const now=today();if(!shown)shown=new Date(now.getFullYear(
 function home(){
  if(view==='cal')return screen(t('title'),tabs(),...monthView(),button(t('shot'),()=>file.click(),'main'),button(t('manual'),()=>form({})));
  const list=items.map(x=>({x,n:due(x)})).sort((a,b)=>a.n.date-b.n.date);
- const risk={};list.filter(i=>i.n.days>=0&&i.n.days<=30&&i.x.price>0).forEach(i=>risk[i.x.cur]=(risk[i.x.cur]||0)+i.x.price);
+ const risk={};list.filter(i=>i.x.type==='sub'&&i.n.days>=0&&i.n.days<=30&&i.x.price>0).forEach(i=>risk[i.x.cur]=(risk[i.x.cur]||0)+i.x.price);
  const hero=summary('saved hero',t('savedSum'),sums(saved)),left=el('div'),total=Object.values(saved).reduce((a,b)=>a+b,0);
  left.append(...hero.childNodes);if(total>0)left.append(el('div','muted',p('savedNote')));hero.append(left,el('div','pig',total>=500?'🏆':total>=100?'💰':total>0?THEMES[theme].face:'💵'));
  const nodes=[picker(),hero];
@@ -273,10 +273,10 @@ function home(){
  nodes.push(summary('risk',t('riskSum'),sums(risk)));
  if(!list.length)nodes.push(el('p','muted',t('empty')));
  const tiles=el('div','tiles');
- for(const k in KINDS){const count=list.filter(i=>i.x.type===k).length,tile=paint(button(KINDS[k].i,()=>{filter=filter===k?null:k;home();},'tile'+(filter&&filter!==k?' off':'')),k);tile.title=t('sections')[k];tile.setAttribute('aria-label',t('sections')[k]);tile.setAttribute('aria-pressed',filter===k);tile.append(el('b',null,count));tiles.append(tile);}
+ for(const k in KINDS){const count=list.filter(i=>i.x.type===k).length,tile=paint(button(KINDS[k].i,()=>{filter=k;home();},'tile'+(filter!==k?' off':'')),k);tile.title=t('sections')[k];tile.setAttribute('aria-label',t('sections')[k]);tile.setAttribute('aria-pressed',filter===k);tile.append(el('b',null,count));tiles.append(tile);}
  nodes.splice(1,0,tiles);
- if(filter){nodes.length=2;if(!list.some(i=>i.x.type===filter))nodes.push(paint(el('div','sec'),filter),el('p','muted',t('none'))),nodes[2].append(el('span',null,KINDS[filter].i+' '+t('sections')[filter]));}
- for(const k in KINDS){const group=list.filter(i=>i.x.type===k);if(!group.length||(filter&&filter!==k))continue;
+ if(filter!=='sub'){nodes.length=2;if(!list.some(i=>i.x.type===filter))nodes.push(paint(el('div','sec'),filter),el('p','muted',t('none'))),nodes[2].append(el('span',null,KINDS[filter].i+' '+t('sections')[filter]));}
+ for(const k in KINDS){const group=list.filter(i=>i.x.type===k);if(!group.length||filter!==k)continue;
  const total={};group.forEach(i=>{if(i.x.price>0)total[i.x.cur]=(total[i.x.cur]||0)+i.x.price;});
  const head=paint(el('div','sec'),k);head.append(el('span',null,KINDS[k].i+' '+t('sections')[k]),el('span',null,Object.keys(total).length?sums(total):''));nodes.push(head);
  for(const{x,n}of group){const c=paint(el('div','card item'),k),r=el('div','row'),left=el('div');
@@ -286,10 +286,9 @@ function home(){
   c.append(r,button(t('done')[x.type],()=>finish(x),'small'),button(t('cal'),()=>calendar(x),'small'));
   if(x.type==='sub')c.append(button(t('how'),()=>cancel(x),'small'),button(t('toggle'),()=>{x.per={month:'year',year:'week',week:'month'}[x.per];store();home();},'small'));
   c.append(photoButton(x),button(t('del'),()=>{items=items.filter(i=>i!==x);store();home();},'small'));nodes.push(c);}}
- if(filter)nodes.push(button(t('showAll'),()=>{filter=null;home();}));
- if(list.length)nodes.push(limitCard(month),locked(p('cut'),cutScreen),locked(p('allCal'),allReminders),locked(p('report'),report));
+ if(list.length&&filter==='sub')nodes.push(limitCard(month),locked(p('cut'),cutScreen),locked(p('allCal'),allReminders),locked(p('report'),report));
  const hasDemo=items.some(i=>i.demo);nodes.push(button(p(hasDemo?'noDemo':'demo'),()=>{items=hasDemo?items.filter(i=>!i.demo):items.concat(examples());store();home();}));
- nodes.push(el('p','muted',t('how2')),subsLink('btn'),button(t('shot'),()=>file.click(),'main'),button(t('manual'),()=>form({})));
+ nodes.push(...(filter==='sub'?[el('p','muted',t('how2')),subsLink('btn')]:[]),button(t('shot'),()=>file.click(),'main'),button(t('manual'),()=>form({})));
  screen(t('title'),tabs(),...nodes);}
 
 function finish(x){const value=x.type==='doc'?0:x.price*(x.type==='sub'?mult[x.per]:1);
@@ -367,7 +366,7 @@ function added(found,dead){
  const before=items.slice(),beforePending=pending.slice(),kept=[],held=[];
  for(const x of found){const i=items.findIndex(y=>!y.demo&&y.type===x.type&&y.name===x.name);
   if(i>=0){items[i]={...items[i],...x};kept.push(x);}else if(pro||used()<FREE){items.push(x);kept.push(x);}else{held.push(x);hold(x);}}
- store();home();
+ if(kept.length)filter=kept[0].type;store();home();
  overlay(kept.length||held.length?THEMES[theme].face:'👌',kept.length?t('found')(kept.length):held.length?p('full'):t('noActive'),close=>{
   const rows=kept.map(x=>el('p',null,KINDS[x.type].i+' '+x.name+(x.price?' · '+money(x.price,x.cur):'')+' · '+due(x).date.toLocaleDateString(lang)));
   if(kept.some(x=>x.type==='sub'))rows.push(el('p','muted',t('monthly')));
@@ -393,7 +392,7 @@ function form(d,note){
  screen(t('check'),box,err,button(t('save'),()=>{
   const amount=+price.value||0;
   if(!name.value.trim()||!date.value||date.value<iso(today())||(type.value==='sub'&&amount<=0)){err.textContent=t('need');return;}
-  const item={type:type.value,name:name.value.trim(),price:Math.max(amount,0),cur:cur.value,per:per.value,date:date.value};if(!pro&&used()>=FREE){hold(item);store();return proScreen();}items.push(item);store();home();
+  const item={type:type.value,name:name.value.trim(),price:Math.max(amount,0),cur:cur.value,per:per.value,date:date.value};if(!pro&&used()>=FREE){hold(item);store();return proScreen();}items.push(item);filter=item.type;store();home();
   overlay('⏰',t('saveOk'),close=>[el('p','muted',t('saveHint')),button(t('cal'),()=>{calendar(item);close();},'main'),button(t('later'),close)]);},'main'),button(t('back'),home));}
 function events(x){const days=new Set((pro?[7,1]:[LEAD[x.type]]).map(lead=>{const d=new Date(due(x).date);d.setDate(d.getDate()-lead);return iso(d<today()?today():d);}));
  const title=t('remind')[x.type](x.name).replace(/([,;\\])/g,'\\$1');
