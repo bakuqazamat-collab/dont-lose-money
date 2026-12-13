@@ -42,6 +42,12 @@ button:active{transform:scale(.97)}
 .logo{width:34px;height:34px;border-radius:9px;vertical-align:-8px;margin-right:8px}
 .lang{width:auto;padding:6px 8px;font-size:13px}.name{display:flex;align-items:center;gap:8px}.letter{flex:none;width:30px;height:30px;border-radius:9px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600}
 .welcome{text-align:center;padding:36px 18px}.welcome h1{margin:10px 0}.welcome p{font-size:16px}.dots{color:var(--acc);letter-spacing:2px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button{margin:0;padding:10px}.tabs button[aria-pressed=true]{background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:600}
+.calhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.calhead strong{display:inline-block}.calhead strong::first-letter{text-transform:uppercase}.calhead .arrow{width:44px;margin:0;padding:8px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.wd{font-size:12px;color:var(--mute)}
+.grid .day{margin:0;padding:0;height:46px;font-size:14px;border-radius:10px;border:2px solid transparent;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.grid .day.has{background:color-mix(in srgb,var(--c) 22%,var(--card));font-weight:700}.grid .day.now{border-color:var(--mute)}.grid .day[aria-pressed=true]{border-color:var(--acc)}
+.marks{display:flex;gap:3px;height:6px}.marks i{width:6px;height:6px;border-radius:50%;background:var(--c)}
 .themes{display:flex;gap:8px;align-items:center;margin-bottom:12px}
 .dot{width:30px;height:30px;margin:0;padding:0;border-radius:50%;border:2px solid var(--line)}
 .dot[aria-pressed=true]{border-color:var(--ink)}
@@ -84,11 +90,11 @@ T.es={title:'No pierdas dinero',sections:{sub:'Suscripciones',bill:'Multas y fac
 types:{sub:'Suscripción',ret:'Devolución',war:'Garantía',bill:'Factura o multa',doc:'Documento o seguro'},done:{sub:'La cancelé',ret:'Lo devolví',war:'Reparado gratis',bill:'Pagada a tiempo',doc:'Renovado'},remind:{sub:n=>'Cancela '+n+' antes de que te cobren',ret:n=>'Devuelve '+n+' mientras puedas',war:n=>'La garantía de '+n+' acaba pronto',bill:n=>'Paga '+n+' antes del recargo',doc:n=>'Renueva '+n},
 open:'Abrir mis suscripciones',how:'Cómo cancelar',ios:['Abre la página de suscripciones','Elige el servicio','Pulsa «Cancelar suscripción»'],and:['Abre la página de suscripciones','Elige el servicio','Pulsa «Cancelar suscripción»'],site:'¿Pagaste en una web? Cancela desde tu cuenta allí.'};
 const EXTRA={
-en:{cost:'Your subscriptions cost',perYear:'a year',perMonth:'a month',backup:'Save a copy of my data',restore:'Restore from a copy',replace:'Replace the data on this phone with the copy?',badFile:'This is not a copy from this app.',restored:'Data restored',start:'Start',next:'Next',skip:'Skip',welcome:[['📸','Take a screenshot','Subscriptions, a fine, a receipt. Add it and the app fills in everything itself.'],['🗂️','All in its place','Subscriptions, fines, returns, warranties and documents each have their own color.'],['⏰','Never pay extra','Add a reminder to your calendar. Your data stays only on your phone.']]},
-ru:{cost:'На подписки уходит',perYear:'в год',perMonth:'в месяц',backup:'Сохранить копию данных',restore:'Восстановить из копии',replace:'Заменить данные на этом телефоне копией?',badFile:'Это не копия из этого приложения.',restored:'Данные восстановлены',start:'Начать',next:'Дальше',skip:'Пропустить',welcome:[['📸','Сделай скриншот','Подписки, штраф, чек. Добавь его, и приложение всё заполнит само.'],['🗂️','Всё по местам','Подписки, штрафы, возвраты, гарантии и документы — у каждого свой цвет.'],['⏰','Не плати лишнего','Добавь напоминание в календарь. Данные остаются только в твоём телефоне.']]},
-az:{cost:'Abunəliklərə gedən pul',perYear:'ildə',perMonth:'ayda',backup:'Məlumatların surətini saxla',restore:'Surətdən bərpa et',replace:'Bu telefondakı məlumatlar surətlə əvəz edilsin?',badFile:'Bu, bu tətbiqin surəti deyil.',restored:'Məlumatlar bərpa edildi',start:'Başla',next:'İrəli',skip:'Keç',welcome:[['📸','Ekran şəkli çək','Abunəliklər, cərimə, çek. Əlavə et, tətbiq hər şeyi özü doldurur.'],['🗂️','Hər şey öz yerində','Abunəlik, cərimə, qaytarma, zəmanət və sənədlərin hər birinin öz rəngi var.'],['⏰','Artıq pul ödəmə','Xatırlatmanı təqvimə əlavə et. Məlumatlar yalnız sənin telefonunda qalır.']]},
-tr:{cost:'Aboneliklere giden para',perYear:'yılda',perMonth:'ayda',backup:'Verilerin kopyasını kaydet',restore:'Kopyadan geri yükle',replace:'Bu telefondaki veriler kopyayla değiştirilsin mi?',badFile:'Bu, bu uygulamanın kopyası değil.',restored:'Veriler geri yüklendi',start:'Başla',next:'İleri',skip:'Atla',welcome:[['📸','Ekran görüntüsü al','Abonelikler, ceza, fiş. Ekle, uygulama her şeyi kendi doldursun.'],['🗂️','Her şey yerli yerinde','Abonelik, ceza, iade, garanti ve belgelerin her birinin kendi rengi var.'],['⏰','Fazla ödeme','Hatırlatmayı takvime ekle. Veriler sadece senin telefonunda kalır.']]},
-es:{cost:'Tus suscripciones cuestan',perYear:'al año',perMonth:'al mes',backup:'Guardar copia de mis datos',restore:'Restaurar desde una copia',replace:'¿Reemplazar los datos de este teléfono con la copia?',badFile:'No es una copia de esta aplicación.',restored:'Datos restaurados',start:'Empezar',next:'Siguiente',skip:'Saltar',welcome:[['📸','Haz una captura','Suscripciones, una multa, un recibo. Añádela y la app lo rellena todo.'],['🗂️','Todo en su sitio','Suscripciones, multas, devoluciones, garantías y documentos, cada uno con su color.'],['⏰','No pagues de más','Añade el recordatorio al calendario. Tus datos se quedan solo en tu teléfono.']]}};
+en:{cost:'Your subscriptions cost',perYear:'a year',listTab:'List',calTab:'Calendar',monthSum:'To pay this month',noDay:'Nothing on this day',perMonth:'a month',start:'Start',next:'Next',skip:'Skip',welcome:[['📸','Take a screenshot','Subscriptions, a fine, a receipt. Add it and the app fills in everything itself.'],['🗂️','All in its place','Subscriptions, fines, returns, warranties and documents each have their own color.'],['⏰','Never pay extra','Add a reminder to your calendar. Your data stays only on your phone.']]},
+ru:{cost:'На подписки уходит',perYear:'в год',listTab:'Список',calTab:'Календарь',monthSum:'К оплате за месяц',noDay:'В этот день ничего нет',perMonth:'в месяц',start:'Начать',next:'Дальше',skip:'Пропустить',welcome:[['📸','Сделай скриншот','Подписки, штраф, чек. Добавь его, и приложение всё заполнит само.'],['🗂️','Всё по местам','Подписки, штрафы, возвраты, гарантии и документы — у каждого свой цвет.'],['⏰','Не плати лишнего','Добавь напоминание в календарь. Данные остаются только в твоём телефоне.']]},
+az:{cost:'Abunəliklərə gedən pul',perYear:'ildə',listTab:'Siyahı',calTab:'Təqvim',monthSum:'Bu ay ödəniləcək',noDay:'Bu gündə heç nə yoxdur',perMonth:'ayda',start:'Başla',next:'İrəli',skip:'Keç',welcome:[['📸','Ekran şəkli çək','Abunəliklər, cərimə, çek. Əlavə et, tətbiq hər şeyi özü doldurur.'],['🗂️','Hər şey öz yerində','Abunəlik, cərimə, qaytarma, zəmanət və sənədlərin hər birinin öz rəngi var.'],['⏰','Artıq pul ödəmə','Xatırlatmanı təqvimə əlavə et. Məlumatlar yalnız sənin telefonunda qalır.']]},
+tr:{cost:'Aboneliklere giden para',perYear:'yılda',listTab:'Liste',calTab:'Takvim',monthSum:'Bu ay ödenecek',noDay:'Bu günde bir şey yok',perMonth:'ayda',start:'Başla',next:'İleri',skip:'Atla',welcome:[['📸','Ekran görüntüsü al','Abonelikler, ceza, fiş. Ekle, uygulama her şeyi kendi doldursun.'],['🗂️','Her şey yerli yerinde','Abonelik, ceza, iade, garanti ve belgelerin her birinin kendi rengi var.'],['⏰','Fazla ödeme','Hatırlatmayı takvime ekle. Veriler sadece senin telefonunda kalır.']]},
+es:{cost:'Tus suscripciones cuestan',perYear:'al año',listTab:'Lista',calTab:'Calendario',monthSum:'A pagar este mes',noDay:'Nada este día',perMonth:'al mes',start:'Empezar',next:'Siguiente',skip:'Saltar',welcome:[['📸','Haz una captura','Suscripciones, una multa, un recibo. Añádela y la app lo rellena todo.'],['🗂️','Todo en su sitio','Suscripciones, multas, devoluciones, garantías y documentos, cada uno con su color.'],['⏰','No pagues de más','Añade el recordatorio al calendario. Tus datos se quedan solo en tu teléfono.']]}};
 for(const k in EXTRA)Object.assign(T[k],EXTRA[k]);
 const LEAD={sub:1,ret:2,war:14,bill:2,doc:30};
 const KINDS={sub:{c:'#1f8a53',i:'🔁'},bill:{c:'#d33a37',i:'🚨'},ret:{c:'#d9730d',i:'📦'},war:{c:'#2b6fd6',i:'🛠️'},doc:{c:'#7a4fc9',i:'📄'}};
@@ -126,20 +132,35 @@ function welcome(step=0){const[face,title,text]=t('welcome')[step],last=step===2
  screen(t('title'),box,button(t(last?'start':'next'),()=>last?done():welcome(step+1),'main'));
  if(!last)app.append(button(t('skip'),done));
  app.querySelector('.lang').replaceWith(langs(()=>welcome(step)));}
-function backup(){const f=new File([JSON.stringify({app:'dontlosemoney',items,saved})],'dont-lose-money-copy.json',{type:'application/json'});
- if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f]}).catch(()=>{});
- const a=el('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();}
-function unpack(text){const d=JSON.parse(text);if(d.app!=='dontlosemoney'||!Array.isArray(d.items))throw 0;
- const ok=d.items.every(x=>x&&KINDS[x.type]&&typeof x.name==='string'&&/^\d{4}-\d\d-\d\d$/.test(x.date)&&typeof x.price==='number'&&typeof x.cur==='string'&&mult[x.per]);
- if(!ok||!Object.values(d.saved||{}).every(v=>typeof v==='number'))throw 0;return d;}
-function restoreButton(){const input=el('input');input.type='file';input.accept='.json,application/json';
- input.onchange=async()=>{try{const d=unpack(await input.files[0].text());if(items.length&&!confirm(t('replace')))return;items=d.items;saved=d.saved||{};store();home();overlay('✅',t('restored'),close=>[button(t('great'),close,'main')]);}catch(e){alert(t('badFile'));}};
- const b=button(t('restore'),()=>input.click());b.append(input);input.onclick=e=>e.stopPropagation();return b;}
 function picker(){const row=el('div','themes');for(const k of Object.keys(THEMES)){const b=button('',()=>{setTheme(k);home();},'dot');b.style.background=THEMES[k].color;b.setAttribute('aria-label',t('themes')[k]);b.setAttribute('aria-pressed',k===theme);row.append(b);}row.append(el('span','muted',t('themes')[theme]));return row;}
 function store(){localStorage.items=JSON.stringify(items);localStorage.saved=JSON.stringify(saved);}
 function summary(cls,label,value){const c=el('div','card '+cls);c.append(el('div',null,label),el('div','big',value));return c;}
-let filter=null;
+let filter=null,view='list',shown=null,picked=null;
+function tabs(){const row=el('div','tabs');for(const[v,k]of[['list','listTab'],['cal','calTab']]){const b=button(t(k),()=>{view=v;home();});b.setAttribute('aria-pressed',view===v);row.append(b);}return row;}
+// all dates of one record between two days
+function occurrences(x,from,to){const base=new Date(x.date+'T00:00');if(x.type!=='sub')return base>=from&&base<=to?[base]:[];
+ const out=[];for(let i=0;;i++){const d=new Date(base);if(x.per==='week')d.setDate(d.getDate()+7*i);else{const day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+(x.per==='year'?12:1)*i);d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));}
+  if(d>to)return out;if(d>=from)out.push(d);}}
+function monthView(){const now=today();if(!shown)shown=new Date(now.getFullYear(),now.getMonth(),1);
+ const y=shown.getFullYear(),m=shown.getMonth(),last=new Date(y,m+1,0),days={},total={};
+ for(const x of items)for(const d of occurrences(x,shown,last)){(days[d.getDate()]??=[]).push(x);if(x.price>0)total[x.cur]=(total[x.cur]||0)+x.price;}
+ const sel=picked??(now.getFullYear()===y&&now.getMonth()===m?now.getDate():+Object.keys(days)[0]||1);
+ const go=step=>{shown=new Date(y,m+step,1);picked=null;home();};
+ const box=el('div','card'),head=el('div','calhead'),grid=el('div','grid');
+ head.append(button('‹',()=>go(-1),'arrow'),el('strong',null,shown.toLocaleDateString(lang,{month:'long',year:'numeric'})),button('›',()=>go(1),'arrow'));
+ for(let i=1;i<=7;i++)grid.append(el('span','wd',new Date(2024,0,i).toLocaleDateString(lang,{weekday:'short'})));
+ for(let i=(shown.getDay()+6)%7;i>0;i--)grid.append(el('span'));
+ for(let d=1;d<=last.getDate();d++){const list=days[d]||[],b=button(String(d),()=>{picked=d;home();},'day');
+  if(list.length){paint(b,list[0].type);b.classList.add('has');const marks=el('span','marks');list.slice(0,3).forEach(x=>marks.append(paint(el('i'),x.type)));b.append(marks);}
+  if(now.getTime()===new Date(y,m,d).getTime())b.classList.add('now');b.setAttribute('aria-pressed',d===sel);grid.append(b);}
+ box.append(head,grid);
+ const sum=summary('cost',t('monthSum'),sums(total)),nodes=[box,sum,el('p','muted',new Date(y,m,sel).toLocaleDateString(lang,{day:'numeric',month:'long'}))];
+ for(const x of days[sel]||[]){const c=paint(el('div','card item'),x.type),r=el('div','row'),left=el('div');
+  left.append(el('strong',null,x.name),el('div','muted',t('types')[x.type]));r.append(left,el('div',null,x.price?money(x.price,x.cur):''));c.append(r);nodes.push(c);}
+ if(!days[sel])nodes.push(el('p','muted',t('noDay')));
+ return nodes;}
 function home(){
+ if(view==='cal')return screen(t('title'),tabs(),...monthView(),button(t('shot'),()=>file.click(),'main'),button(t('manual'),()=>form({})));
  const list=items.map(x=>({x,n:due(x)})).sort((a,b)=>a.n.date-b.n.date);
  const risk={};list.filter(i=>i.n.days>=0&&i.n.days<=30&&i.x.price>0).forEach(i=>risk[i.x.cur]=(risk[i.x.cur]||0)+i.x.price);
  const hero=summary('saved hero',t('savedSum'),sums(saved)),left=el('div'),total=Object.values(saved).reduce((a,b)=>a+b,0);
@@ -165,8 +186,8 @@ function home(){
   if(x.type==='sub')c.append(button(t('how'),()=>cancel(x),'small'),button(t('toggle'),()=>{x.per={month:'year',year:'week',week:'month'}[x.per];store();home();},'small'));
   c.append(button(t('del'),()=>{items=items.filter(i=>i!==x);store();home();},'small'));nodes.push(c);}}
  if(filter)nodes.push(button(t('showAll'),()=>{filter=null;home();}));
- nodes.push(el('p','muted',t('how2')),subsLink('btn'),button(t('shot'),()=>file.click(),'main'),button(t('manual'),()=>form({})),button(t('backup'),backup),restoreButton());
- screen(t('title'),...nodes);}
+ nodes.push(el('p','muted',t('how2')),subsLink('btn'),button(t('shot'),()=>file.click(),'main'),button(t('manual'),()=>form({})));
+ screen(t('title'),tabs(),...nodes);}
 
 function finish(x){const value=x.type==='doc'?0:x.price*(x.type==='sub'?mult[x.per]:1);
  if(value)saved[x.cur]=(saved[x.cur]||0)+value;items=items.filter(i=>i!==x);store();home();
