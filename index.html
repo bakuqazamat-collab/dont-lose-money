@@ -6,23 +6,41 @@
 <title>Don't Lose Money</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f4f3ef;color:#191919;font:16px/1.45 system-ui,sans-serif}
+:root{--bg:#f4f3ef;--card:#fff;--ink:#191919;--mute:#6b6a66;--line:#e4e2dc;--acc:#1f7a4d;--on:#fff;--save:#e3f3da;--saveink:#27500a;--risk:#fff1d6;--r:14px}
+[data-theme=rose]{--bg:#fff3f6;--card:#fff;--ink:#3a1f2b;--mute:#8a6273;--line:#f6d5df;--acc:#c2366b;--on:#fff;--save:#fde0ea;--saveink:#8c1d47;--risk:#fff0de;--r:22px}
+[data-theme=steel]{--bg:#11151b;--card:#1b222c;--ink:#eef2f7;--mute:#9aa6b6;--line:#2c3644;--acc:#3ddc97;--on:#06251a;--save:#123528;--saveink:#8ff0c4;--risk:#3a2f14;--r:8px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;min-height:100vh}
 main{max-width:420px;margin:0 auto;padding:20px 16px 40px}
 h1{font-size:22px;margin:0}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
-.card{background:#fff;border:1px solid #e4e2dc;border-radius:14px;padding:14px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px}
 .big{font-size:30px;font-weight:600}
-.saved{background:#e3f3da;color:#27500a}.risk{background:#fff1d6}
-.muted{color:#6b6a66;font-size:13px}.warn{color:#a32d2d}
+.saved{background:var(--save);color:var(--saveink)}.risk{background:var(--risk)}
+.muted{color:var(--mute);font-size:13px}.warn{color:#e0524f}
 .row{display:flex;justify-content:space-between;gap:10px}
-button,.btn{display:block;width:100%;padding:13px;margin-top:10px;border:1px solid #cfccc4;border-radius:10px;background:#fff;color:#191919;font:inherit;text-align:center;text-decoration:none;cursor:pointer}
-.main{background:#191919;color:#fff;border-color:#191919}
+button,.btn{display:block;width:100%;padding:13px;margin-top:10px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);color:var(--ink);font:inherit;text-align:center;text-decoration:none;cursor:pointer}
+.main{background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:600}
 .small{width:auto;padding:6px 10px;margin:8px 8px 0 0;display:inline-block;font-size:13px}
-label{display:block;font-size:13px;color:#6b6a66;margin:10px 0 4px}
-input,select{width:100%;padding:10px;border:1px solid #cfccc4;border-radius:8px;font:inherit;background:#fff}
+label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+input,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:var(--card);color:var(--ink)}
 input[type=file]{display:none}
 ol{padding-left:20px;margin:8px 0}
 button+.card{margin-top:12px}
+button:active{transform:scale(.97)}
+.themes{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.dot{width:30px;height:30px;margin:0;padding:0;border-radius:50%;border:2px solid var(--line)}
+.dot[aria-pressed=true]{border-color:var(--ink)}
+.hero{display:flex;justify-content:space-between;align-items:center}
+.pig{font-size:52px;animation:float 2.4s ease-in-out infinite}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px;z-index:5;overflow:hidden}
+.pop{width:100%;max-width:340px;text-align:center;animation:pop .45s cubic-bezier(.2,1.6,.4,1);position:relative;z-index:2;margin:0}
+.face{font-size:88px;line-height:1.2;animation:jump .8s ease-in-out 3}
+.drop{position:absolute;top:-40px;font-size:28px;animation:fall linear forwards}
+@keyframes float{50%{transform:translateY(-6px) rotate(-6deg)}}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+@keyframes jump{40%{transform:translateY(-18px) scale(1.12)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.drop{display:none}}
 </style>
 </head>
 <body>
@@ -31,12 +49,12 @@ button+.card{margin-top:12px}
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <script>
 const T={
-en:{title:"Don't Lose Money",savedSum:'You saved',riskSum:'At risk in the next 30 days',empty:'Nothing yet. Add a screenshot of a subscription, receipt, warranty, bill or document.',shot:'Add screenshot',manual:'Add manually',reading:'Reading your screenshot…',fail:'Could not read everything. Check the fields.',check:'Check and save',type:'What is it',name:'Name',price:'Amount (optional for documents)',cur:'Currency',per:'Billed every',week:'week',month:'month',year:'year',date:'Deadline or next charge',save:'Save reminder',back:'Back',need:'Enter a name and a date from today on. A subscription also needs an amount.',today:'today',inDays:n=>'in '+n+' days',late:n=>n+' days overdue',cal:'Add to calendar',del:'Remove',share:'Share my result',copied:'Copied. Paste it to a friend.',shareText:s=>'I saved '+s+" with Don't Lose Money.",limit:'Free plan holds 5 reminders. Unlimited will be $2 a month or $15 a year (not sold in this test).',
+en:{title:"Don't Lose Money",themes:{plain:'Classic',rose:'Soft',steel:'Dark'},hooray:'You saved it!',nice:'Done in time!',great:'Great, keep going',saveOk:'Reminder saved!',saveHint:'Add it to your phone calendar so you do not miss it.',later:'Later',savedSum:'You saved',riskSum:'At risk in the next 30 days',empty:'Nothing yet. Add a screenshot of a subscription, receipt, warranty, bill or document.',shot:'Add screenshot',manual:'Add manually',reading:'Reading your screenshot…',fail:'Could not read everything. Check the fields.',check:'Check and save',type:'What is it',name:'Name',price:'Amount (optional for documents)',cur:'Currency',per:'Billed every',week:'week',month:'month',year:'year',date:'Deadline or next charge',save:'Save reminder',back:'Back',need:'Enter a name and a date from today on. A subscription also needs an amount.',today:'today',inDays:n=>'in '+n+' days',late:n=>n+' days overdue',cal:'Add to calendar',del:'Remove',share:'Share my result',copied:'Copied. Paste it to a friend.',shareText:s=>'I saved '+s+" with Don't Lose Money.",limit:'Free plan holds 5 reminders. Unlimited will be $2 a month or $15 a year (not sold in this test).',
 types:{sub:'Subscription',ret:'Return',war:'Warranty',bill:'Bill or fine',doc:'Document or insurance'},
 done:{sub:'I cancelled it',ret:'I returned it',war:'Repaired for free',bill:'Paid on time',doc:'Renewed'},
 remind:{sub:n=>'Cancel '+n+' before you are charged',ret:n=>'Return '+n+' while you still can',war:n=>'Warranty for '+n+' ends soon',bill:n=>'Pay '+n+' before the late fee',doc:n=>'Renew '+n},
 open:'Open my subscriptions',how:'How to cancel',ios:['Open the subscriptions page','Choose the service','Tap Cancel Subscription'],and:['Open the subscriptions page','Choose the service','Tap Cancel subscription'],site:'Paid on a website? Cancel in your account there.'},
-ru:{title:'Не потеряй деньги',savedSum:'Ты сберёг',riskSum:'Под угрозой в ближайшие 30 дней',empty:'Пока пусто. Добавь скриншот подписки, чека, гарантии, счёта или документа.',shot:'Добавить скриншот',manual:'Добавить вручную',reading:'Читаю скриншот…',fail:'Прочиталось не всё. Проверь поля.',check:'Проверь и сохрани',type:'Что это',name:'Название',price:'Сумма (для документов не обязательно)',cur:'Валюта',per:'Списывают каждый',week:'неделя',month:'месяц',year:'год',date:'Крайний срок или следующее списание',save:'Сохранить напоминание',back:'Назад',need:'Нужны название и дата не раньше сегодняшней. Для подписки ещё сумма.',today:'сегодня',inDays:n=>'через '+n+' дн.',late:n=>'просрочено на '+n+' дн.',cal:'В календарь',del:'Удалить',share:'Поделиться результатом',copied:'Скопировано. Отправь другу.',shareText:s=>'Я сберёг '+s+' с приложением «Не потеряй деньги».',limit:'Бесплатно до 5 напоминаний. Без ограничений будет $2 в месяц или $15 в год (в пробной версии не продаётся).',
+ru:{title:'Не потеряй деньги',themes:{plain:'Обычный',rose:'Нежный',steel:'Тёмный'},hooray:'Деньги остались у тебя!',nice:'Успел вовремя!',great:'Отлично, дальше',saveOk:'Напоминание сохранено!',saveHint:'Добавь в календарь телефона, чтобы не пропустить.',later:'Позже',savedSum:'Ты сберёг',riskSum:'Под угрозой в ближайшие 30 дней',empty:'Пока пусто. Добавь скриншот подписки, чека, гарантии, счёта или документа.',shot:'Добавить скриншот',manual:'Добавить вручную',reading:'Читаю скриншот…',fail:'Прочиталось не всё. Проверь поля.',check:'Проверь и сохрани',type:'Что это',name:'Название',price:'Сумма (для документов не обязательно)',cur:'Валюта',per:'Списывают каждый',week:'неделя',month:'месяц',year:'год',date:'Крайний срок или следующее списание',save:'Сохранить напоминание',back:'Назад',need:'Нужны название и дата не раньше сегодняшней. Для подписки ещё сумма.',today:'сегодня',inDays:n=>'через '+n+' дн.',late:n=>'просрочено на '+n+' дн.',cal:'В календарь',del:'Удалить',share:'Поделиться результатом',copied:'Скопировано. Отправь другу.',shareText:s=>'Я сберёг '+s+' с приложением «Не потеряй деньги».',limit:'Бесплатно до 5 напоминаний. Без ограничений будет $2 в месяц или $15 в год (в пробной версии не продаётся).',
 types:{sub:'Подписка',ret:'Возврат покупки',war:'Гарантия',bill:'Счёт или штраф',doc:'Документ или страховка'},
 done:{sub:'Я отменил',ret:'Я вернул',war:'Починили бесплатно',bill:'Оплатил вовремя',doc:'Продлил'},
 remind:{sub:n=>'Отмени '+n+', пока не списали',ret:n=>'Верни '+n+', пока принимают',war:n=>'Гарантия на '+n+' скоро кончится',bill:n=>'Оплати '+n+' без пени',doc:n=>'Продли '+n},
@@ -46,6 +64,16 @@ const mult={week:52,month:12,year:1};
 const load=(k,d)=>{try{return JSON.parse(localStorage[k])??d;}catch(e){return d;}};
 let lang=localStorage.lang||(navigator.language.startsWith('ru')?'ru':'en');
 let items=load('items',[]),saved=load('saved',{});
+const THEMES={plain:{color:'#1f7a4d',face:'🤑',rain:['🪙','💵','✨']},rose:{color:'#c2366b',face:'🥳',rain:['💖','🌸','🪙']},steel:{color:'#11151b',face:'😎',rain:['💰','⚡','🪙']}};
+let theme=THEMES[localStorage.theme]?localStorage.theme:'plain';
+function setTheme(k){theme=localStorage.theme=k;document.documentElement.dataset.theme=k;}
+setTheme(theme);
+function countUp(node,value,cur){const start=performance.now();const step=now=>{const k=Math.max(0,Math.min(1,(now-start)/900));node.textContent=money(value*(1-Math.pow(1-k,3)),cur);if(k<1)requestAnimationFrame(step);};node.textContent=money(value,cur);requestAnimationFrame(step);}
+function overlay(face,title,nodes,rain){
+ const o=el('div','overlay'),c=el('div','card pop');o.setAttribute('role','dialog');
+ c.append(el('div','face',face),el('h1',null,title),...nodes(()=>o.remove()));
+ if(rain)for(let i=0;i<36;i++){const d=el('span','drop',THEMES[theme].rain[i%3]);d.style.left=Math.random()*95+'%';d.style.animationDuration=1.6+Math.random()*1.8+'s';d.style.animationDelay=Math.random()*.8+'s';o.append(d);}
+ o.append(c);app.append(o);}
 const app=document.getElementById('app'),file=document.getElementById('file');
 const t=k=>T[lang][k];
 const money=(n,c)=>c+(c.length>1?' ':'')+Number(n.toFixed(2));
@@ -58,12 +86,15 @@ function due(x){const now=today(),base=new Date(x.date+'T00:00');let d=base;
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
 function button(text,fn,cls){const b=el('button',cls,text);b.onclick=fn;return b;}
 function screen(title,...nodes){app.replaceChildren();document.documentElement.lang=lang;const top=el('div','top');top.append(el('h1',null,title),button(lang==='ru'?'EN':'RU',()=>{lang=lang==='ru'?'en':'ru';localStorage.lang=lang;home();},'small'));app.append(top,...nodes);}
+function picker(){const row=el('div','themes');for(const k of Object.keys(THEMES)){const b=button('',()=>{setTheme(k);home();},'dot');b.style.background=THEMES[k].color;b.setAttribute('aria-label',t('themes')[k]);b.setAttribute('aria-pressed',k===theme);row.append(b);}row.append(el('span','muted',t('themes')[theme]));return row;}
 function store(){localStorage.items=JSON.stringify(items);localStorage.saved=JSON.stringify(saved);}
 function summary(cls,label,value){const c=el('div','card '+cls);c.append(el('div',null,label),el('div','big',value));return c;}
 function home(){
  const list=items.map(x=>({x,n:due(x)})).sort((a,b)=>a.n.date-b.n.date);
  const risk={};list.filter(i=>i.n.days>=0&&i.n.days<=30&&i.x.price>0).forEach(i=>risk[i.x.cur]=(risk[i.x.cur]||0)+i.x.price);
- const nodes=[summary('saved',t('savedSum'),sums(saved))];
+ const hero=summary('saved hero',t('savedSum'),sums(saved)),left=el('div'),total=Object.values(saved).reduce((a,b)=>a+b,0);
+ left.append(...hero.childNodes);hero.append(left,el('div','pig',total>=500?'🏆':total>=100?'💰':total>0?THEMES[theme].face:'🐷'));
+ const nodes=[picker(),hero];
  if(Object.keys(saved).length)nodes.push(button(t('share'),share));
  nodes.push(summary('risk',t('riskSum'),sums(risk)));
  if(!list.length)nodes.push(el('p','muted',t('empty')));
@@ -78,7 +109,10 @@ function home(){
  screen(t('title'),...nodes);}
 function add(next){if(items.length>=5){alert(t('limit'));return;}next();}
 function finish(x){const value=x.type==='doc'?0:x.price*(x.type==='sub'?mult[x.per]:1);
- if(value)saved[x.cur]=(saved[x.cur]||0)+value;items=items.filter(i=>i!==x);store();home();}
+ if(value)saved[x.cur]=(saved[x.cur]||0)+value;items=items.filter(i=>i!==x);store();home();
+ overlay(THEMES[theme].face,t(value?'hooray':'nice'),close=>{const list=[];
+  if(value){const big=el('div','big');countUp(big,value,x.cur);list.push(big,button(t('share'),share));}
+  list.push(button(t('great'),close,'main'));return list;},true);}
 async function share(){const text=t('shareText')(sums(saved));
  try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);alert(t('copied'));}}catch(e){}}
 const MONTHS=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
@@ -120,7 +154,8 @@ function form(p,note){
  screen(t('check'),box,err,button(t('save'),()=>{
   const amount=+price.value||0;
   if(!name.value.trim()||!date.value||date.value<iso(today())||(type.value==='sub'&&amount<=0)){err.textContent=t('need');return;}
-  items.push({type:type.value,name:name.value.trim(),price:Math.max(amount,0),cur:cur.value,per:per.value,date:date.value});store();home();},'main'),button(t('back'),home));}
+  const item={type:type.value,name:name.value.trim(),price:Math.max(amount,0),cur:cur.value,per:per.value,date:date.value};items.push(item);store();home();
+  overlay('⏰',t('saveOk'),close=>[el('p','muted',t('saveHint')),button(t('cal'),()=>{calendar(item);close();},'main'),button(t('later'),close)]);},'main'),button(t('back'),home));}
 function ics(x){const day=new Date(due(x).date);day.setDate(day.getDate()-LEAD[x.type]);if(day<today())day.setTime(today().getTime());
  const title=t('remind')[x.type](x.name).replace(/([,;\\])/g,'\\$1');
  return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//DontLoseMoney//EN','BEGIN:VEVENT','UID:'+Date.now()+'@dontlosemoney','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d{3}/g,''),'DTSTART:'+iso(day).replaceAll('-','')+'T100000','DURATION:PT15M','SUMMARY:'+title,'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:'+title,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');}
