@@ -48,6 +48,10 @@ button:active{transform:scale(.97)}
 .grid .day{margin:0;padding:0;height:46px;font-size:14px;border-radius:10px;border:2px solid transparent;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center}
 .grid .day.has{background:color-mix(in srgb,var(--c) 22%,var(--card));font-weight:700}.grid .day.now{border-color:var(--mute)}.grid .day[aria-pressed=true]{border-color:var(--acc)}
 .marks{display:flex;gap:3px;height:6px}.marks i{width:6px;height:6px;border-radius:50%;background:var(--c)}
+.tabs .probtn{width:auto;flex:none;padding:10px 14px;background:#ffd65a;border-color:#ffd65a;color:#3a2a00;font-weight:700}
+.features{text-align:left;padding-left:20px}.features li{margin:6px 0}
+.barrow{display:grid;grid-template-columns:42px 1fr auto;gap:8px;align-items:center;font-size:13px;margin-top:6px}.track{height:10px;border-radius:5px;background:var(--line)}.track i{display:block;height:100%;border-radius:5px;background:var(--acc)}
+.dot{font-size:12px}
 .themes{display:flex;gap:8px;align-items:center;margin-bottom:12px}
 .dot{width:30px;height:30px;margin:0;padding:0;border-radius:50%;border:2px solid var(--line)}
 .dot[aria-pressed=true]{border-color:var(--ink)}
@@ -132,11 +136,48 @@ function welcome(step=0){const[face,title,text]=t('welcome')[step],last=step===2
  screen(t('title'),box,button(t(last?'start':'next'),()=>last?done():welcome(step+1),'main'));
  if(!last)app.append(button(t('skip'),done));
  app.querySelector('.lang').replaceWith(langs(()=>welcome(step)));}
-function picker(){const row=el('div','themes');for(const k of Object.keys(THEMES)){const b=button('',()=>{setTheme(k);home();},'dot');b.style.background=THEMES[k].color;b.setAttribute('aria-label',t('themes')[k]);b.setAttribute('aria-pressed',k===theme);row.append(b);}row.append(el('span','muted',t('themes')[theme]));return row;}
-function store(){localStorage.items=JSON.stringify(items);localStorage.saved=JSON.stringify(saved);}
+const PRO={
+en:{price:'$1.99 a month or $14.99 a year',features:['Unlimited records (free: 5)','All reminders to your calendar in one tap','Two reminders: 7 days and 1 day before','Yearly report','All styles'],on:'Turn on Pro (test, nothing is charged)',off:'Turn off Pro',onTitle:'Pro is on',full:'Free plan holds 5 records',waiting:n=>n+' more are waiting in Pro',see:'See Pro',allCal:'All reminders to calendar',report:'Yearly report',next12:'Payments in the next 12 months',bySub:'Subscriptions per year',demo:'Fill with examples',noDemo:'Remove examples',demoCal:'Examples are not added to your calendar. Add your own record first.',names:{ret:'Sneakers,Headphones,Jacket,Backpack,Watch',war:'Phone,Laptop,TV,Fridge,Washing machine',bill:'Parking fine,Speeding fine,Electricity,Internet,Water',doc:'Passport,Driving licence,Car insurance,Health insurance,Visa'}},
+ru:{price:'$1.99 в месяц или $14.99 в год',features:['Записей без ограничений (бесплатно: 5)','Все напоминания в календарь одной кнопкой','Два напоминания: за 7 дней и за 1 день','Отчёт за год','Все стили'],on:'Включить Pro (проба, денег не берём)',off:'Выключить Pro',onTitle:'Pro включён',full:'Бесплатно помещается 5 записей',waiting:n=>'Ещё '+n+' ждут в Pro',see:'Посмотреть Pro',allCal:'Все напоминания в календарь',report:'Отчёт за год',next12:'Оплаты за следующие 12 месяцев',bySub:'Подписки за год',demo:'Заполнить примерами',noDemo:'Убрать примеры',demoCal:'Примеры в календарь не добавляются. Сначала добавь свою запись.',names:{ret:'Кроссовки,Наушники,Куртка,Рюкзак,Часы',war:'Телефон,Ноутбук,Телевизор,Холодильник,Стиральная машина',bill:'Штраф за парковку,Штраф за скорость,Свет,Интернет,Вода',doc:'Паспорт,Водительские права,Страховка машины,Медстраховка,Виза'}},
+az:{price:'ayda $1.99 və ya ildə $14.99',features:['Limitsiz qeyd (pulsuz: 5)','Bütün xatırlatmalar bir toxunuşla təqvimə','İki xatırlatma: 7 gün və 1 gün əvvəl','İllik hesabat','Bütün üslublar'],on:'Pro-nu yandır (sınaq, pul tutulmur)',off:'Pro-nu söndür',onTitle:'Pro yandırıldı',full:'Pulsuz planda 5 qeyd yerləşir',waiting:n=>'Daha '+n+' qeyd Pro-da gözləyir',see:'Pro-ya bax',allCal:'Bütün xatırlatmalar təqvimə',report:'İllik hesabat',next12:'Növbəti 12 ayın ödənişləri',bySub:'Abunəliklər ildə',demo:'Nümunələrlə doldur',noDemo:'Nümunələri sil',demoCal:'Nümunələr təqvimə əlavə edilmir. Əvvəlcə öz qeydini əlavə et.',names:{ret:'Krossovka,Qulaqlıq,Gödəkçə,Çanta,Saat',war:'Telefon,Noutbuk,Televizor,Soyuducu,Paltaryuyan',bill:'Parkinq cəriməsi,Sürət cəriməsi,İşıq,İnternet,Su',doc:'Pasport,Sürücülük vəsiqəsi,Avtomobil sığortası,Tibbi sığorta,Viza'}},
+tr:{price:'ayda $1.99 veya yılda $14.99',features:['Sınırsız kayıt (ücretsiz: 5)','Tüm hatırlatmalar tek dokunuşla takvime','İki hatırlatma: 7 gün ve 1 gün önce','Yıllık rapor','Tüm stiller'],on:'Pro\u2019yu aç (deneme, ücret alınmaz)',off:'Pro\u2019yu kapat',onTitle:'Pro açık',full:'Ücretsiz planda 5 kayıt var',waiting:n=>n+' kayıt daha Pro\u2019da bekliyor',see:'Pro\u2019ya bak',allCal:'Tüm hatırlatmalar takvime',report:'Yıllık rapor',next12:'Önümüzdeki 12 ayın ödemeleri',bySub:'Aboneliklerin yıllık tutarı',demo:'Örneklerle doldur',noDemo:'Örnekleri kaldır',demoCal:'Örnekler takvime eklenmez. Önce kendi kaydını ekle.',names:{ret:'Spor ayakkabı,Kulaklık,Mont,Sırt çantası,Saat',war:'Telefon,Dizüstü,Televizyon,Buzdolabı,Çamaşır makinesi',bill:'Park cezası,Hız cezası,Elektrik,İnternet,Su',doc:'Pasaport,Ehliyet,Araç sigortası,Sağlık sigortası,Vize'}},
+es:{price:'$1.99 al mes o $14.99 al año',features:['Registros sin límite (gratis: 5)','Todos los recordatorios al calendario con un toque','Dos avisos: 7 días y 1 día antes','Informe anual','Todos los estilos'],on:'Activar Pro (prueba, no se cobra)',off:'Desactivar Pro',onTitle:'Pro activado',full:'En el plan gratis caben 5 registros',waiting:n=>n+' más esperan en Pro',see:'Ver Pro',allCal:'Todos los avisos al calendario',report:'Informe anual',next12:'Pagos en los próximos 12 meses',bySub:'Suscripciones al año',demo:'Rellenar con ejemplos',noDemo:'Quitar ejemplos',demoCal:'Los ejemplos no se añaden al calendario. Añade primero un registro tuyo.',names:{ret:'Zapatillas,Auriculares,Chaqueta,Mochila,Reloj',war:'Teléfono,Portátil,Televisor,Nevera,Lavadora',bill:'Multa de aparcamiento,Multa de velocidad,Luz,Internet,Agua',doc:'Pasaporte,Carné de conducir,Seguro del coche,Seguro médico,Visado'}}};
+const FREE=5;
+let pro=localStorage.pro==='1',pending=load('pending',[]);
+if(!pro&&theme!=='plain')setTheme('plain');
+const used=()=>items.filter(i=>!i.demo).length;
+const p=k=>PRO[lang][k];
+function proScreen(){const box=el('div','card welcome'),ul=el('ul','features');p('features').forEach(f=>ul.append(el('li',null,f)));
+ box.append(el('div','face','⭐'),el('h1',null,'Pro'),el('p',null,p('price')),ul);
+ if(!pro&&pending.length)box.append(el('p','warn',p('full')+'. '+p('waiting')(pending.length)));
+ screen(t('title'),box,button(p(pro?'off':'on'),()=>pro?proOff():proOn(),pro?'':'main'),button(t('back'),home));}
+function proOn(){pro=true;localStorage.pro='1';items.push(...pending);pending=[];store();home();overlay('⭐',p('onTitle'),close=>[button(t('great'),close,'main')],true);}
+function proOff(){pro=false;localStorage.removeItem('pro');setTheme('plain');home();}
+const locked=(text,fn)=>button((pro?'':'🔒 ')+text,pro?fn:proScreen);
+function allReminders(){const own=items.filter(i=>!i.demo);if(own.length)return calendar(...own);overlay('🗓️',p('demoCal'),close=>[button(t('great'),close,'main')]);}
+function report(){const from=today(),end=new Date(from.getFullYear(),from.getMonth()+12,0),months=[],curs=new Set();
+ for(let i=0;i<12;i++){const a=new Date(from.getFullYear(),from.getMonth()+i,1),b=new Date(a.getFullYear(),a.getMonth()+1,0),total={};
+  for(const x of items)if(x.price>0)for(const d of occurrences(x,a<from?from:a,b)){total[x.cur]=(total[x.cur]||0)+x.price;curs.add(x.cur);}
+  months.push({a,total});}
+ const nodes=[summary('saved',t('savedSum'),sums(saved))];
+ for(const cur of curs){const box=el('div','card'),max=Math.max(...months.map(m=>m.total[cur]||0));box.append(el('strong',null,p('next12')+' · '+cur));
+  for(const m of months){const v=m.total[cur]||0,row=el('div','barrow'),track=el('span','track'),bar=el('i');bar.style.width=v/max*100+'%';track.append(bar);
+   row.append(el('span',null,m.a.toLocaleDateString(lang,{month:'short'})),track,el('span',null,v?money(v,cur):'—'));box.append(row);}
+  nodes.push(box);}
+ const subs=items.filter(x=>x.type==='sub'&&x.price>0).sort((a,b)=>b.price*mult[b.per]-a.price*mult[a.per]);
+ if(subs.length){const box=el('div','card');box.append(el('strong',null,p('bySub')));subs.forEach(x=>{const row=el('div','row');row.append(el('span',null,x.name),el('span',null,money(x.price*mult[x.per],x.cur)));box.append(row);});nodes.push(box);}
+ screen(p('report'),...nodes,button(t('back'),home,'main'));}
+// sample records so the screens can be tried out
+function examples(){const at=n=>{const d=today();d.setDate(d.getDate()+n);return iso(d);},make=(type,name,price,days)=>({type,name,price,cur:'$',per:'month',date:at(days),demo:true});
+ const out=[['Netflix',9.99,3],['Spotify',5.99,8],['iCloud',0.99,12],['ChatGPT',20,19],['YouTube Premium',8.49,25]].map(([n,v,d])=>make('sub',n,v,d));
+ for(const[type,prices,days]of[['bill',[30,50,18,25,12],[2,6,11,17,27]],['ret',[79,45,120,39,150],[1,4,9,13,21]],['war',[600,900,450,500,380],[15,40,75,130,220]],['doc',[0,0,180,95,60],[20,55,90,160,300]]])
+  p('names')[type].split(',').forEach((n,i)=>out.push(make(type,n,prices[i],days[i])));
+ return out;}
+function picker(){const row=el('div','themes');for(const k of Object.keys(THEMES)){const lock=!pro&&k!=='plain',b=button(lock?'🔒':'',()=>{if(lock)return proScreen();setTheme(k);home();},'dot');b.style.background=THEMES[k].color;b.setAttribute('aria-label',t('themes')[k]);b.setAttribute('aria-pressed',k===theme);row.append(b);}row.append(el('span','muted',t('themes')[theme]));return row;}
+function store(){localStorage.pending=JSON.stringify(pending);localStorage.items=JSON.stringify(items);localStorage.saved=JSON.stringify(saved);}
 function summary(cls,label,value){const c=el('div','card '+cls);c.append(el('div',null,label),el('div','big',value));return c;}
 let filter=null,view='list',shown=null,picked=null;
-function tabs(){const row=el('div','tabs');for(const[v,k]of[['list','listTab'],['cal','calTab']]){const b=button(t(k),()=>{view=v;home();});b.setAttribute('aria-pressed',view===v);row.append(b);}return row;}
+function tabs(){const row=el('div','tabs');for(const[v,k]of[['list','listTab'],['cal','calTab']]){const b=button(t(k),()=>{view=v;home();});b.setAttribute('aria-pressed',view===v);row.append(b);}row.append(button(pro?'⭐ Pro ✓':'⭐ Pro',proScreen,'probtn'));return row;}
 // all dates of one record between two days
 function occurrences(x,from,to){const base=new Date(x.date+'T00:00');if(x.type!=='sub')return base>=from&&base<=to?[base]:[];
  const out=[];for(let i=0;;i++){const d=new Date(base);if(x.per==='week')d.setDate(d.getDate()+7*i);else{const day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+(x.per==='year'?12:1)*i);d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));}
@@ -186,11 +227,13 @@ function home(){
   if(x.type==='sub')c.append(button(t('how'),()=>cancel(x),'small'),button(t('toggle'),()=>{x.per={month:'year',year:'week',week:'month'}[x.per];store();home();},'small'));
   c.append(button(t('del'),()=>{items=items.filter(i=>i!==x);store();home();},'small'));nodes.push(c);}}
  if(filter)nodes.push(button(t('showAll'),()=>{filter=null;home();}));
+ if(list.length)nodes.push(locked(p('allCal'),allReminders),locked(p('report'),report));
+ const hasDemo=items.some(i=>i.demo);nodes.push(button(p(hasDemo?'noDemo':'demo'),()=>{items=hasDemo?items.filter(i=>!i.demo):items.concat(examples());store();home();}));
  nodes.push(el('p','muted',t('how2')),subsLink('btn'),button(t('shot'),()=>file.click(),'main'),button(t('manual'),()=>form({})));
  screen(t('title'),tabs(),...nodes);}
 
 function finish(x){const value=x.type==='doc'?0:x.price*(x.type==='sub'?mult[x.per]:1);
- if(value)saved[x.cur]=(saved[x.cur]||0)+value;items=items.filter(i=>i!==x);store();home();
+ if(value&&!x.demo)saved[x.cur]=(saved[x.cur]||0)+value;items=items.filter(i=>i!==x);store();home();
  overlay(THEMES[theme].face,t(value?'hooray':'nice'),close=>{const list=[];
   if(value){const big=el('div','big');countUp(big,value,x.cur);list.push(big,button(t('share'),share));}
   list.push(button(t('great'),close,'main'));return list;},true);}
@@ -261,38 +304,42 @@ async function read(images){
   form(single||{},t('fail'));}
  catch(e){form({},t('fail'));}}
 function added(found,dead){
- const before=items.slice();
- for(const x of found){items=items.filter(i=>!(i.type===x.type&&i.name===x.name));items.push(x);}
+ const before=items.slice(),beforePending=pending.slice(),kept=[],held=[];
+ for(const x of found){const i=items.findIndex(y=>!y.demo&&y.type===x.type&&y.name===x.name);
+  if(i>=0){items[i]=x;kept.push(x);}else if(pro||used()<FREE){items.push(x);kept.push(x);}else{held.push(x);hold(x);}}
  store();home();
- overlay(found.length?THEMES[theme].face:'👌',found.length?t('found')(found.length):t('noActive'),close=>{
-  const rows=found.map(x=>el('p',null,KINDS[x.type].i+' '+x.name+(x.price?' · '+money(x.price,x.cur):'')+' · '+due(x).date.toLocaleDateString(lang)));
-  if(found.some(x=>x.type==='sub'))rows.push(el('p','muted',t('monthly')));
+ overlay(kept.length||held.length?THEMES[theme].face:'👌',kept.length?t('found')(kept.length):held.length?p('full'):t('noActive'),close=>{
+  const rows=kept.map(x=>el('p',null,KINDS[x.type].i+' '+x.name+(x.price?' · '+money(x.price,x.cur):'')+' · '+due(x).date.toLocaleDateString(lang)));
+  if(kept.some(x=>x.type==='sub'))rows.push(el('p','muted',t('monthly')));
   if(dead)rows.push(el('p','muted',t('skipped')(dead)));
+  if(held.length)rows.push(el('p','warn',p('waiting')(held.length)),button(p('see'),proScreen));
   rows.push(button(t('great'),close,'main'));
-  if(found.length)rows.push(button(t('undo'),()=>{items=before;store();home();}));
-  return rows;},found.length>0);}
-function form(p,note){
+  if(kept.length)rows.push(button(t('undo'),()=>{items=before;pending=beforePending;store();home();}));
+  return rows;},kept.length>0);}
+function hold(x){pending=pending.filter(y=>!(y.type===x.type&&y.name===x.name));pending.push(x);}
+function form(d,note){
  const box=el('div','card');
  const field=(label,input)=>{const l=el('label',null,label);box.append(l,input);input.label=l;return input;};
  const inp=(type,v)=>{const i=el('input');i.type=type;i.value=v??'';if(type==='number'){i.min=0;i.step='any';}return i;};
  const sel=(opts,v)=>{const s=el('select');opts.forEach(([val,txt])=>{const o=el('option',null,txt);o.value=val;s.append(o);});s.value=v;return s;};
- const type=field(t('type'),sel(Object.entries(t('types')),p.type||'sub'));
- const name=field(t('name'),inp('text',p.name));
- const price=field(t('price'),inp('number',p.price));
- const cur=field(t('cur'),sel(['$','€','£','₽','₼','₺','USD','EUR','AZN','RUB','TRY','TL'].map(c=>[c,c]),p.cur||'$'));
- const per=field(t('per'),sel(['week','month','year'].map(k=>[k,t(k)]),p.per||'month'));
- const date=field(t('date'),inp('date',p.date));
+ const type=field(t('type'),sel(Object.entries(t('types')),d.type||'sub'));
+ const name=field(t('name'),inp('text',d.name));
+ const price=field(t('price'),inp('number',d.price));
+ const cur=field(t('cur'),sel(['$','€','£','₽','₼','₺','USD','EUR','AZN','RUB','TRY','TL'].map(c=>[c,c]),d.cur||'$'));
+ const per=field(t('per'),sel(['week','month','year'].map(k=>[k,t(k)]),d.per||'month'));
+ const date=field(t('date'),inp('date',d.date));
  const upd=()=>{per.hidden=per.label.hidden=type.value!=='sub';};type.onchange=upd;upd();
  const err=el('p','warn',note||'');
  screen(t('check'),box,err,button(t('save'),()=>{
   const amount=+price.value||0;
   if(!name.value.trim()||!date.value||date.value<iso(today())||(type.value==='sub'&&amount<=0)){err.textContent=t('need');return;}
-  const item={type:type.value,name:name.value.trim(),price:Math.max(amount,0),cur:cur.value,per:per.value,date:date.value};items.push(item);store();home();
+  const item={type:type.value,name:name.value.trim(),price:Math.max(amount,0),cur:cur.value,per:per.value,date:date.value};if(!pro&&used()>=FREE){hold(item);store();return proScreen();}items.push(item);store();home();
   overlay('⏰',t('saveOk'),close=>[el('p','muted',t('saveHint')),button(t('cal'),()=>{calendar(item);close();},'main'),button(t('later'),close)]);},'main'),button(t('back'),home));}
-function ics(x){const day=new Date(due(x).date);day.setDate(day.getDate()-LEAD[x.type]);if(day<today())day.setTime(today().getTime());
+function events(x){const days=new Set((pro?[7,1]:[LEAD[x.type]]).map(lead=>{const d=new Date(due(x).date);d.setDate(d.getDate()-lead);return iso(d<today()?today():d);}));
  const title=t('remind')[x.type](x.name).replace(/([,;\\])/g,'\\$1');
- return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//DontLoseMoney//EN','BEGIN:VEVENT','UID:'+Date.now()+'@dontlosemoney','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d{3}/g,''),'DTSTART:'+iso(day).replaceAll('-','')+'T100000','DURATION:PT15M','SUMMARY:'+title,'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:'+title,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');}
-function calendar(x){const a=el('a');a.href=URL.createObjectURL(new Blob([ics(x)],{type:'text/calendar'}));a.download='reminder.ics';a.click();}
+ return[...days].flatMap(day=>['BEGIN:VEVENT','UID:'+Date.now()+Math.random().toString(36).slice(2)+'@dontlosemoney','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d{3}/g,''),'DTSTART:'+day.replaceAll('-','')+'T100000','DURATION:PT15M','SUMMARY:'+title,'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:'+title,'END:VALARM','END:VEVENT']);}
+const ics=list=>['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//DontLoseMoney//EN',...list.flatMap(events),'END:VCALENDAR'].join('\r\n');
+function calendar(...list){const a=el('a');a.href=URL.createObjectURL(new Blob([ics(list)],{type:'text/calendar'}));a.download='reminder.ics';a.click();}
 function subsLink(cls){const a=el('a',cls,t('open'));a.href=/android/i.test(navigator.userAgent)?'https://play.google.com/store/account/subscriptions':'https://apps.apple.com/account/subscriptions';a.target='_blank';a.rel='noopener';return a;}
 function cancel(x){
  const android=/android/i.test(navigator.userAgent),box=el('div','card'),ol=el('ol');(android?t('and'):t('ios')).forEach(s=>ol.append(el('li',null,s)));box.append(ol,el('div','muted',t('site')));
