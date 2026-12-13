@@ -107,7 +107,7 @@ function home(){
  const list=items.map(x=>({x,n:due(x)})).sort((a,b)=>a.n.date-b.n.date);
  const risk={};list.filter(i=>i.n.days>=0&&i.n.days<=30&&i.x.price>0).forEach(i=>risk[i.x.cur]=(risk[i.x.cur]||0)+i.x.price);
  const hero=summary('saved hero',t('savedSum'),sums(saved)),left=el('div'),total=Object.values(saved).reduce((a,b)=>a+b,0);
- left.append(...hero.childNodes);hero.append(left,el('div','pig',total>=500?'🏆':total>=100?'💰':total>0?THEMES[theme].face:'🐷'));
+ left.append(...hero.childNodes);hero.append(left,el('div','pig',total>=500?'🏆':total>=100?'💰':total>0?THEMES[theme].face:'💵'));
  const nodes=[picker(),hero];
  if(Object.keys(saved).length)nodes.push(button(t('share'),share));
  nodes.push(summary('risk',t('riskSum'),sums(risk)));
