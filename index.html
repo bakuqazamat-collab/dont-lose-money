@@ -141,11 +141,11 @@ function welcome(step=0){const[face,title,text]=t('welcome')[step],last=step===2
  if(!last)app.append(button(t('skip'),done));
  app.querySelector('.lang').replaceWith(langs(()=>welcome(step)));}
 const PRO={
-en:{price:'$1.99 a month or $14.99 a year',features:['Unlimited records (free: 5)','All reminders to your calendar in one tap','Two reminders: 7 days and 1 day before','Yearly report','Photo of the receipt or document with a record','Monthly limit for subscriptions','What can I cancel: see the savings','Move and remove categories','All styles'],on:'Turn on Pro (test, nothing is charged)',off:'Turn off Pro',onTitle:'Pro is on',full:'Free plan holds 5 records',waiting:n=>n+' more are waiting in Pro',see:'See Pro',allCal:'All reminders to calendar',report:'Yearly report',next12:'Payments in the next 12 months',bySub:'Subscriptions per year',demo:'Fill with examples',noDemo:'Remove examples',demoCal:'Examples are not added to your calendar. Add your own record first.',names:{ret:'Sneakers,Headphones,Jacket,Backpack,Watch',war:'Phone,Laptop,TV,Fridge,Washing machine',bill:'Parking fine,Speeding fine,Electricity,Internet,Water',doc:'Passport,Driving licence,Car insurance,Health insurance,Visa'}},
-ru:{price:'$1.99 в месяц или $14.99 в год',features:['Записей без ограничений (бесплатно: 5)','Все напоминания в календарь одной кнопкой','Два напоминания: за 7 дней и за 1 день','Отчёт за год','Фото чека или документа прямо в записи','Лимит на подписки в месяц','Что можно отменить: сколько сэкономишь','Менять разделы местами и убирать лишние','Все стили'],on:'Включить Pro (проба, денег не берём)',off:'Выключить Pro',onTitle:'Pro включён',full:'Бесплатно помещается 5 записей',waiting:n=>'Ещё '+n+' ждут в Pro',see:'Посмотреть Pro',allCal:'Все напоминания в календарь',report:'Отчёт за год',next12:'Оплаты за следующие 12 месяцев',bySub:'Подписки за год',demo:'Заполнить примерами',noDemo:'Убрать примеры',demoCal:'Примеры в календарь не добавляются. Сначала добавь свою запись.',names:{ret:'Кроссовки,Наушники,Куртка,Рюкзак,Часы',war:'Телефон,Ноутбук,Телевизор,Холодильник,Стиральная машина',bill:'Штраф за парковку,Штраф за скорость,Свет,Интернет,Вода',doc:'Паспорт,Водительские права,Страховка машины,Медстраховка,Виза'}},
-az:{price:'ayda $1.99 və ya ildə $14.99',features:['Limitsiz qeyd (pulsuz: 5)','Bütün xatırlatmalar bir toxunuşla təqvimə','İki xatırlatma: 7 gün və 1 gün əvvəl','İllik hesabat','Qeydə çek və ya sənəd şəkli','Abunəliklər üçün aylıq limit','Nəyi ləğv etmək olar: nə qədər qənaət','Bölmələrin yerini dəyiş və artıqlarını sil','Bütün üslublar'],on:'Pro-nu yandır (sınaq, pul tutulmur)',off:'Pro-nu söndür',onTitle:'Pro yandırıldı',full:'Pulsuz planda 5 qeyd yerləşir',waiting:n=>'Daha '+n+' qeyd Pro-da gözləyir',see:'Pro-ya bax',allCal:'Bütün xatırlatmalar təqvimə',report:'İllik hesabat',next12:'Növbəti 12 ayın ödənişləri',bySub:'Abunəliklər ildə',demo:'Nümunələrlə doldur',noDemo:'Nümunələri sil',demoCal:'Nümunələr təqvimə əlavə edilmir. Əvvəlcə öz qeydini əlavə et.',names:{ret:'Krossovka,Qulaqlıq,Gödəkçə,Çanta,Saat',war:'Telefon,Noutbuk,Televizor,Soyuducu,Paltaryuyan',bill:'Parkinq cəriməsi,Sürət cəriməsi,İşıq,İnternet,Su',doc:'Pasport,Sürücülük vəsiqəsi,Avtomobil sığortası,Tibbi sığorta,Viza'}},
-tr:{price:'ayda $1.99 veya yılda $14.99',features:['Sınırsız kayıt (ücretsiz: 5)','Tüm hatırlatmalar tek dokunuşla takvime','İki hatırlatma: 7 gün ve 1 gün önce','Yıllık rapor','Kayda fiş veya belge fotoğrafı','Abonelikler için aylık limit','Neyi iptal edebilirim: ne kadar tasarruf','Bölümleri sırala ve gereksizleri kaldır','Tüm stiller'],on:'Pro\u2019yu aç (deneme, ücret alınmaz)',off:'Pro\u2019yu kapat',onTitle:'Pro açık',full:'Ücretsiz planda 5 kayıt var',waiting:n=>n+' kayıt daha Pro\u2019da bekliyor',see:'Pro\u2019ya bak',allCal:'Tüm hatırlatmalar takvime',report:'Yıllık rapor',next12:'Önümüzdeki 12 ayın ödemeleri',bySub:'Aboneliklerin yıllık tutarı',demo:'Örneklerle doldur',noDemo:'Örnekleri kaldır',demoCal:'Örnekler takvime eklenmez. Önce kendi kaydını ekle.',names:{ret:'Spor ayakkabı,Kulaklık,Mont,Sırt çantası,Saat',war:'Telefon,Dizüstü,Televizyon,Buzdolabı,Çamaşır makinesi',bill:'Park cezası,Hız cezası,Elektrik,İnternet,Su',doc:'Pasaport,Ehliyet,Araç sigortası,Sağlık sigortası,Vize'}},
-es:{price:'$1.99 al mes o $14.99 al año',features:['Registros sin límite (gratis: 5)','Todos los recordatorios al calendario con un toque','Dos avisos: 7 días y 1 día antes','Informe anual','Foto del recibo o documento en el registro','Límite mensual de suscripciones','Qué puedo cancelar: cuánto ahorras','Ordena y quita categorías','Todos los estilos'],on:'Activar Pro (prueba, no se cobra)',off:'Desactivar Pro',onTitle:'Pro activado',full:'En el plan gratis caben 5 registros',waiting:n=>n+' más esperan en Pro',see:'Ver Pro',allCal:'Todos los avisos al calendario',report:'Informe anual',next12:'Pagos en los próximos 12 meses',bySub:'Suscripciones al año',demo:'Rellenar con ejemplos',noDemo:'Quitar ejemplos',demoCal:'Los ejemplos no se añaden al calendario. Añade primero un registro tuyo.',names:{ret:'Zapatillas,Auriculares,Chaqueta,Mochila,Reloj',war:'Teléfono,Portátil,Televisor,Nevera,Lavadora',bill:'Multa de aparcamiento,Multa de velocidad,Luz,Internet,Agua',doc:'Pasaporte,Carné de conducir,Seguro del coche,Seguro médico,Visado'}}};
+en:{price:'$1.99 a month or $14.99 a year',features:['Unlimited records (free: 5)','All reminders to your calendar in one tap','Two reminders: 7 days and 1 day before','Yearly report','Photo of the receipt or document with a record','Monthly limit for subscriptions','What can I cancel: see the savings','Move and remove categories','Free trial alert: warns 3 days and 1 day before','Price rise alert','Split a subscription with friends','Notes: which card pays','Send the list to family','All styles'],on:'Turn on Pro (test, nothing is charged)',off:'Turn off Pro',onTitle:'Pro is on',full:'Free plan holds 5 records',waiting:n=>n+' more are waiting in Pro',see:'See Pro',allCal:'All reminders to calendar',report:'Yearly report',next12:'Payments in the next 12 months',bySub:'Subscriptions per year',demo:'Fill with examples',noDemo:'Remove examples',demoCal:'Examples are not added to your calendar. Add your own record first.',names:{ret:'Sneakers,Headphones,Jacket,Backpack,Watch',war:'Phone,Laptop,TV,Fridge,Washing machine',bill:'Parking fine,Speeding fine,Electricity,Internet,Water',doc:'Passport,Driving licence,Car insurance,Health insurance,Visa'}},
+ru:{price:'$1.99 в месяц или $14.99 в год',features:['Записей без ограничений (бесплатно: 5)','Все напоминания в календарь одной кнопкой','Два напоминания: за 7 дней и за 1 день','Отчёт за год','Фото чека или документа прямо в записи','Лимит на подписки в месяц','Что можно отменить: сколько сэкономишь','Менять разделы местами и убирать лишние','Пробный период: предупредим за 3 дня и за 1 день','Сообщим, если подписка подорожала','Разделить подписку с друзьями','Заметки: какой картой платишь','Отправить список семье','Все стили'],on:'Включить Pro (проба, денег не берём)',off:'Выключить Pro',onTitle:'Pro включён',full:'Бесплатно помещается 5 записей',waiting:n=>'Ещё '+n+' ждут в Pro',see:'Посмотреть Pro',allCal:'Все напоминания в календарь',report:'Отчёт за год',next12:'Оплаты за следующие 12 месяцев',bySub:'Подписки за год',demo:'Заполнить примерами',noDemo:'Убрать примеры',demoCal:'Примеры в календарь не добавляются. Сначала добавь свою запись.',names:{ret:'Кроссовки,Наушники,Куртка,Рюкзак,Часы',war:'Телефон,Ноутбук,Телевизор,Холодильник,Стиральная машина',bill:'Штраф за парковку,Штраф за скорость,Свет,Интернет,Вода',doc:'Паспорт,Водительские права,Страховка машины,Медстраховка,Виза'}},
+az:{price:'ayda $1.99 və ya ildə $14.99',features:['Limitsiz qeyd (pulsuz: 5)','Bütün xatırlatmalar bir toxunuşla təqvimə','İki xatırlatma: 7 gün və 1 gün əvvəl','İllik hesabat','Qeydə çek və ya sənəd şəkli','Abunəliklər üçün aylıq limit','Nəyi ləğv etmək olar: nə qədər qənaət','Bölmələrin yerini dəyiş və artıqlarını sil','Sınaq müddəti: 3 gün və 1 gün əvvəl xəbər','Abunəlik bahalaşsa xəbər','Abunəliyi dostlarla bölüş','Qeyd: hansı kartla ödəyirsən','Siyahını ailəyə göndər','Bütün üslublar'],on:'Pro-nu yandır (sınaq, pul tutulmur)',off:'Pro-nu söndür',onTitle:'Pro yandırıldı',full:'Pulsuz planda 5 qeyd yerləşir',waiting:n=>'Daha '+n+' qeyd Pro-da gözləyir',see:'Pro-ya bax',allCal:'Bütün xatırlatmalar təqvimə',report:'İllik hesabat',next12:'Növbəti 12 ayın ödənişləri',bySub:'Abunəliklər ildə',demo:'Nümunələrlə doldur',noDemo:'Nümunələri sil',demoCal:'Nümunələr təqvimə əlavə edilmir. Əvvəlcə öz qeydini əlavə et.',names:{ret:'Krossovka,Qulaqlıq,Gödəkçə,Çanta,Saat',war:'Telefon,Noutbuk,Televizor,Soyuducu,Paltaryuyan',bill:'Parkinq cəriməsi,Sürət cəriməsi,İşıq,İnternet,Su',doc:'Pasport,Sürücülük vəsiqəsi,Avtomobil sığortası,Tibbi sığorta,Viza'}},
+tr:{price:'ayda $1.99 veya yılda $14.99',features:['Sınırsız kayıt (ücretsiz: 5)','Tüm hatırlatmalar tek dokunuşla takvime','İki hatırlatma: 7 gün ve 1 gün önce','Yıllık rapor','Kayda fiş veya belge fotoğrafı','Abonelikler için aylık limit','Neyi iptal edebilirim: ne kadar tasarruf','Bölümleri sırala ve gereksizleri kaldır','Deneme süresi: 3 gün ve 1 gün önce uyarı','Zam uyarısı','Aboneliği arkadaşlarla paylaş','Not: hangi karttan ödüyorsun','Listeyi aileye gönder','Tüm stiller'],on:'Pro\u2019yu aç (deneme, ücret alınmaz)',off:'Pro\u2019yu kapat',onTitle:'Pro açık',full:'Ücretsiz planda 5 kayıt var',waiting:n=>n+' kayıt daha Pro\u2019da bekliyor',see:'Pro\u2019ya bak',allCal:'Tüm hatırlatmalar takvime',report:'Yıllık rapor',next12:'Önümüzdeki 12 ayın ödemeleri',bySub:'Aboneliklerin yıllık tutarı',demo:'Örneklerle doldur',noDemo:'Örnekleri kaldır',demoCal:'Örnekler takvime eklenmez. Önce kendi kaydını ekle.',names:{ret:'Spor ayakkabı,Kulaklık,Mont,Sırt çantası,Saat',war:'Telefon,Dizüstü,Televizyon,Buzdolabı,Çamaşır makinesi',bill:'Park cezası,Hız cezası,Elektrik,İnternet,Su',doc:'Pasaport,Ehliyet,Araç sigortası,Sağlık sigortası,Vize'}},
+es:{price:'$1.99 al mes o $14.99 al año',features:['Registros sin límite (gratis: 5)','Todos los recordatorios al calendario con un toque','Dos avisos: 7 días y 1 día antes','Informe anual','Foto del recibo o documento en el registro','Límite mensual de suscripciones','Qué puedo cancelar: cuánto ahorras','Ordena y quita categorías','Prueba gratis: aviso 3 días y 1 día antes','Aviso si sube el precio','Divide una suscripción con amigos','Notas: con qué tarjeta pagas','Envía la lista a la familia','Todos los estilos'],on:'Activar Pro (prueba, no se cobra)',off:'Desactivar Pro',onTitle:'Pro activado',full:'En el plan gratis caben 5 registros',waiting:n=>n+' más esperan en Pro',see:'Ver Pro',allCal:'Todos los avisos al calendario',report:'Informe anual',next12:'Pagos en los próximos 12 meses',bySub:'Suscripciones al año',demo:'Rellenar con ejemplos',noDemo:'Quitar ejemplos',demoCal:'Los ejemplos no se añaden al calendario. Añade primero un registro tuyo.',names:{ret:'Zapatillas,Auriculares,Chaqueta,Mochila,Reloj',war:'Teléfono,Portátil,Televisor,Nevera,Lavadora',bill:'Multa de aparcamiento,Multa de velocidad,Luz,Internet,Agua',doc:'Pasaporte,Carné de conducir,Seguro del coche,Seguro médico,Visado'}}};
 const MORE={
 en:{savedNote:'Subscriptions are counted for a year',demoNote:'This is an example, so it is not added to your total.',addPhoto:'Attach photo',showPhoto:'Photo',delPhoto:'Delete photo',close:'Close',noRoom:'No room for more photos on this phone.',limit:'Monthly limit',limitAsk:'Monthly limit for subscriptions (0 removes it)',over:'Over the limit by',left:'Left',cut:'What can I cancel',could:'You could save',used:'I use it',rare:'Rarely use',hint:'Mark what you rarely use.'},
 ru:{savedNote:'Подписки считаем за год',demoNote:'Это пример, в общую сумму он не идёт.',addPhoto:'Прикрепить фото',showPhoto:'Фото',delPhoto:'Удалить фото',close:'Закрыть',noRoom:'На телефоне больше нет места для фото.',limit:'Лимит на месяц',limitAsk:'Лимит на подписки в месяц (0 — убрать)',over:'Больше лимита на',left:'Осталось',cut:'Что можно отменить',could:'Можно сэкономить',used:'Пользуюсь',rare:'Редко пользуюсь',hint:'Отметь то, чем пользуешься редко.'},
@@ -167,9 +167,9 @@ function limitCard(month){const b=load('budget',null),card=el('div','card');
  if(!pro||!b)return locked(p('limit'),ask);
  const spent=month[b.cur]||0,track=el('span','track'),bar=el('i');bar.style.width=Math.min(100,spent/b.v*100)+'%';if(spent>b.v)bar.style.background='#d33a37';track.append(bar);
  card.append(el('div',null,p('limit')+': '+money(spent,b.cur)+' / '+money(b.v,b.cur)),track,el('div',spent>b.v?'warn':'muted',spent>b.v?p('over')+' '+money(spent-b.v,b.cur):p('left')+' '+money(b.v-spent,b.cur)),button('✎',ask,'small'));return card;}
-function cutScreen(){const subs=items.filter(x=>x.type==='sub'&&x.price>0),total={};subs.filter(x=>x.rare).forEach(x=>total[x.cur]=(total[x.cur]||0)+x.price*mult[x.per]);
+function cutScreen(){const subs=items.filter(x=>x.type==='sub'&&x.price>0),total={};subs.filter(x=>x.rare).forEach(x=>total[x.cur]=(total[x.cur]||0)+mine(x)*mult[x.per]);
  const nodes=[summary('saved',p('could'),sums(total)+' '+t('perYear')),el('p','muted',p('hint'))];
- for(const x of subs){const c=el('div','card'),r=el('div','row');r.append(el('strong',null,x.name),el('span',null,money(x.price*mult[x.per],x.cur)+' '+t('perYear')));
+ for(const x of subs){const c=el('div','card'),r=el('div','row');r.append(el('strong',null,x.name),el('span',null,money(mine(x)*mult[x.per],x.cur)+' '+t('perYear')));
   c.append(r,button((x.rare?'😴 '+p('rare'):'👍 '+p('used')),()=>{x.rare=!x.rare;store();cutScreen();},'small'));
   if(x.rare)c.append(button(t('done').sub,()=>finish(x),'small'));nodes.push(c);}
  screen(p('cut'),...nodes,button(t('back'),home,'main'));}
@@ -224,6 +224,31 @@ function arrange(){const c=cats(),rows=c.order.map((k,i)=>{const row=paint(el('d
   if(k!=='sub')row.append(button(p(off?'back2':'remove'),()=>{c.hidden=off?c.hidden.filter(x=>x!==k):[...c.hidden,k];saveCats(c);arrange();},'small'));
   return row;});
  screen(p('arrange'),el('p','muted',p('hiddenNote')),...rows,button(t('back'),home,'main'));}
+const FIVE={
+en:{trial:'Free trial',trialOn:d=>'Free trial: cancel before '+d,note:'Note',noteAsk:'Note (for example, which card pays)',split:'Split',splitAsk:'How many people pay together? (1 = only me)',share:(v,n)=>'Your share: '+v+' of '+n+' people',price:'Change price',priceAsk:'New price',rose:v=>'Price went up, it was '+v,family:'Send the list to family',list:'Our upcoming payments:'},
+ru:{trial:'Пробный период',trialOn:d=>'Пробный период: отмени до '+d,note:'Заметка',noteAsk:'Заметка (например, какой картой платишь)',split:'Разделить',splitAsk:'Сколько человек платят вместе? (1 = только я)',share:(v,n)=>'Твоя доля: '+v+' (платят '+n+')',price:'Изменить цену',priceAsk:'Новая цена',rose:v=>'Подорожало, было '+v,family:'Отправить список семье',list:'Наши ближайшие оплаты:'},
+az:{trial:'Sınaq müddəti',trialOn:d=>'Sınaq müddəti: '+d+' tarixinədək ləğv et',note:'Qeyd',noteAsk:'Qeyd (məsələn, hansı kartla ödəyirsən)',split:'Bölüş',splitAsk:'Neçə nəfər birlikdə ödəyir? (1 = yalnız mən)',share:(v,n)=>'Sənin payın: '+v+' ('+n+' nəfər)',price:'Qiyməti dəyiş',priceAsk:'Yeni qiymət',rose:v=>'Bahalaşıb, əvvəl '+v+' idi',family:'Siyahını ailəyə göndər',list:'Yaxın ödənişlərimiz:'},
+tr:{trial:'Deneme süresi',trialOn:d=>'Deneme süresi: '+d+' tarihinden önce iptal et',note:'Not',noteAsk:'Not (örneğin hangi karttan ödüyorsun)',split:'Paylaş',splitAsk:'Kaç kişi birlikte ödüyor? (1 = sadece ben)',share:(v,n)=>'Senin payın: '+v+' ('+n+' kişi)',price:'Fiyatı değiştir',priceAsk:'Yeni fiyat',rose:v=>'Zam geldi, eskisi '+v,family:'Listeyi aileye gönder',list:'Yaklaşan ödemelerimiz:'},
+es:{trial:'Prueba gratis',trialOn:d=>'Prueba gratis: cancela antes del '+d,note:'Nota',noteAsk:'Nota (por ejemplo, con qué tarjeta pagas)',split:'Dividir',splitAsk:'¿Cuántas personas pagan juntas? (1 = solo yo)',share:(v,n)=>'Tu parte: '+v+' (pagan '+n+')',price:'Cambiar precio',priceAsk:'Precio nuevo',rose:v=>'Subió de precio, antes '+v,family:'Enviar la lista a la familia',list:'Nuestros próximos pagos:'}};
+for(const k in FIVE)Object.assign(PRO[k],FIVE[k]);
+// what this person actually pays when a record is shared
+const mine=x=>x.price/(x.split||1);
+function extraLines(x,when){const out=[];
+ if(x.trial)out.push(el('div','warn',p('trialOn')(when.toLocaleDateString(lang))));
+ if(x.was)out.push(el('div','warn','📈 '+p('rose')(money(x.was,x.cur))));
+ if(x.split>1)out.push(el('div','muted','👥 '+p('share')(money(mine(x),x.cur),x.split)));
+ if(x.note)out.push(el('div','muted','📝 '+x.note));
+ return out;}
+function extraButtons(x){
+ const pb=(icon,key,fn)=>button((pro?icon:'🔒')+' '+p(key),pro?fn:proScreen,'small');
+ const ask=(question,now,use)=>{const v=prompt(question,now);if(v===null)return;use(v.trim());store();home();};
+ const num=v=>parseFloat(v.replace(',','.'));
+ const list=[button('💲 '+p('price'),()=>ask(p('priceAsk'),x.price||'',v=>{const n=num(v);if(!(n>0))return;if(pro){if(x.price>0&&n>x.price)x.was=x.price;else delete x.was;}x.price=n;}),'small')];
+ if(x.type==='sub')list.push(pb('🆓','trial',()=>{x.trial=!x.trial;store();home();}),pb('👥','split',()=>ask(p('splitAsk'),x.split||2,v=>{const n=Math.floor(num(v));if(n>1)x.split=n;else delete x.split;})));
+ list.push(pb('📝','note',()=>ask(p('noteAsk'),x.note||'',v=>{if(v)x.note=v.slice(0,80);else delete x.note;})));
+ return list;}
+async function family(){const rows=items.filter(x=>!x.demo||items.every(i=>i.demo)).map(x=>({x,d:due(x).date})).sort((a,b)=>a.d-b.d).map(({x,d})=>d.toLocaleDateString(lang)+' — '+x.name+(x.price?' — '+money(x.price,x.cur):''));
+ const text=[p('list'),...rows].join('\n');try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);alert(t('copied'));}}catch(e){}}
 const FREE=5;
 let pro=localStorage.pro==='1'||giftActive(),pending=load('pending',[]);
 if(!pro&&theme!=='plain')setTheme('plain');
@@ -239,7 +264,7 @@ const locked=(text,fn)=>button((pro?'':'🔒 ')+text,pro?fn:proScreen);
 function allReminders(){const own=items.filter(i=>!i.demo);if(own.length)return calendar(...own);overlay('🗓️',p('demoCal'),close=>[button(t('great'),close,'main')]);}
 function report(){const from=today(),end=new Date(from.getFullYear(),from.getMonth()+12,0),months=[],curs=new Set();
  for(let i=0;i<12;i++){const a=new Date(from.getFullYear(),from.getMonth()+i,1),b=new Date(a.getFullYear(),a.getMonth()+1,0),total={};
-  for(const x of items)if(x.price>0)for(const d of occurrences(x,a<from?from:a,b)){total[x.cur]=(total[x.cur]||0)+x.price;curs.add(x.cur);}
+  for(const x of items)if(x.price>0)for(const d of occurrences(x,a<from?from:a,b)){total[x.cur]=(total[x.cur]||0)+mine(x);curs.add(x.cur);}
   months.push({a,total});}
  const nodes=[summary('saved',t('savedSum'),sums(saved))];
  for(const cur of curs){const box=el('div','card'),max=Math.max(...months.map(m=>m.total[cur]||0));box.append(el('strong',null,p('next12')+' · '+cur));
@@ -247,7 +272,7 @@ function report(){const from=today(),end=new Date(from.getFullYear(),from.getMon
    row.append(el('span',null,m.a.toLocaleDateString(lang,{month:'short'})),track,el('span',null,v?money(v,cur):'—'));box.append(row);}
   nodes.push(box);}
  const subs=items.filter(x=>x.type==='sub'&&x.price>0).sort((a,b)=>b.price*mult[b.per]-a.price*mult[a.per]);
- if(subs.length){const box=el('div','card');box.append(el('strong',null,p('bySub')));subs.forEach(x=>{const row=el('div','row');row.append(el('span',null,x.name),el('span',null,money(x.price*mult[x.per],x.cur)));box.append(row);});nodes.push(box);}
+ if(subs.length){const box=el('div','card');box.append(el('strong',null,p('bySub')));subs.forEach(x=>{const row=el('div','row');row.append(el('span',null,x.name),el('span',null,money(mine(x)*mult[x.per],x.cur)));box.append(row);});nodes.push(box);}
  screen(p('report'),...nodes,button(t('back'),home,'main'));}
 // sample records so the screens can be tried out
 function examples(){const at=n=>{const d=today();d.setDate(d.getDate()+n);return iso(d);},make=(type,name,price,days)=>({type,name,price,cur:'$',per:'month',date:at(days),demo:true});
@@ -266,7 +291,7 @@ function occurrences(x,from,to){const base=new Date(x.date+'T00:00');if(x.type!=
   if(d>to)return out;if(d>=from)out.push(d);}}
 function monthView(){const now=today();if(!shown)shown=new Date(now.getFullYear(),now.getMonth(),1);
  const y=shown.getFullYear(),m=shown.getMonth(),last=new Date(y,m+1,0),days={},total={};
- for(const x of items)for(const d of occurrences(x,shown,last)){(days[d.getDate()]??=[]).push(x);if(x.price>0)total[x.cur]=(total[x.cur]||0)+x.price;}
+ for(const x of items)for(const d of occurrences(x,shown,last)){(days[d.getDate()]??=[]).push(x);if(x.price>0)total[x.cur]=(total[x.cur]||0)+mine(x);}
  const sel=picked??(now.getFullYear()===y&&now.getMonth()===m?now.getDate():+Object.keys(days)[0]||1);
  const go=step=>{shown=new Date(y,m+step,1);picked=null;home();};
  const box=el('div','card'),head=el('div','calhead'),grid=el('div','grid');
@@ -285,12 +310,12 @@ function monthView(){const now=today();if(!shown)shown=new Date(now.getFullYear(
 function home(){
  if(view==='cal')return screen(t('title'),tabs(),...monthView(),button(t('shot'),()=>file.click(),'main'),button(t('manual'),()=>form({})));
  const list=items.map(x=>({x,n:due(x)})).sort((a,b)=>a.n.date-b.n.date);
- const risk={};list.filter(i=>i.x.type==='sub'&&i.n.days>=0&&i.n.days<=30&&i.x.price>0).forEach(i=>risk[i.x.cur]=(risk[i.x.cur]||0)+i.x.price);
+ const risk={};list.filter(i=>i.x.type==='sub'&&i.n.days>=0&&i.n.days<=30&&i.x.price>0).forEach(i=>risk[i.x.cur]=(risk[i.x.cur]||0)+mine(i.x));
  const hero=summary('saved hero',t('savedSum'),sums(saved)),left=el('div'),total=Object.values(saved).reduce((a,b)=>a+b,0);
  left.append(...hero.childNodes);if(total>0)left.append(el('div','muted',p('savedNote')));hero.append(left,el('div','pig',total>=500?'🏆':total>=100?'💰':total>0?THEMES[theme].face:'💵'));
  const nodes=[picker(),hero];
  if(list.length){if(!localStorage.giftUsed&&!pro)nodes.push(button('🎁 '+p('gift'),share));else if(Object.keys(saved).length)nodes.push(button(t('share'),share));}
- const year={},month={};list.filter(i=>i.x.type==='sub').forEach(i=>{const v=i.x.price*mult[i.x.per];year[i.x.cur]=(year[i.x.cur]||0)+v;month[i.x.cur]=(month[i.x.cur]||0)+v/12;});
+ const year={},month={};list.filter(i=>i.x.type==='sub').forEach(i=>{const v=mine(i.x)*mult[i.x.per];year[i.x.cur]=(year[i.x.cur]||0)+v;month[i.x.cur]=(month[i.x.cur]||0)+v/12;});
  if(Object.keys(year).length){const c=summary('cost',t('cost'),sums(year)+' '+t('perYear'));c.append(el('div','muted',sums(month)+' '+t('perMonth')));nodes.push(c);}
  nodes.push(summary('risk',t('riskSum'),sums(risk)));
  if(!list.length)nodes.push(el('p','muted',t('empty')));
@@ -300,7 +325,7 @@ function home(){
  nodes.splice(1,0,tiles);
  if(filter!=='sub'){nodes.length=2;if(!list.some(i=>i.x.type===filter))nodes.push(paint(el('div','sec'),filter),el('p','muted',t('none'))),nodes[2].append(el('span',null,KINDS[filter].i+' '+t('sections')[filter]));}
  for(const k of shownCats()){const group=list.filter(i=>i.x.type===k);if(!group.length||filter!==k)continue;
- const total={};group.forEach(i=>{if(i.x.price>0)total[i.x.cur]=(total[i.x.cur]||0)+i.x.price;});
+ const total={};group.forEach(i=>{if(i.x.price>0)total[i.x.cur]=(total[i.x.cur]||0)+mine(i.x);});
  const head=paint(el('div','sec'),k);head.append(el('span',null,KINDS[k].i+' '+t('sections')[k]),el('span',null,Object.keys(total).length?sums(total):''));nodes.push(head);
  for(const{x,n}of group){const c=paint(el('div','card item'),k),r=el('div','row'),left=el('div');
   const when=n.days<0?t('late')(-n.days):n.days?t('inDays')(n.days):t('today');
@@ -308,22 +333,23 @@ function home(){
   r.append(left,el('div',null,x.price?money(x.price,x.cur)+(x.type==='sub'?' / '+t(x.per):''):''));
   r.classList.add('tap');r.tabIndex=0;r.setAttribute('role','button');r.setAttribute('aria-expanded',opened===x);
   r.onclick=()=>{opened=opened===x?null:x;home();};r.onkeydown=e=>{if(e.key==='Enter')r.onclick();};
+  left.append(...extraLines(x,n.date));
   r.lastChild.append(el('div','chev',opened===x?'▴':'▾'));c.append(r);
   if(opened!==x){nodes.push(c);continue;}
   c.append(button(t('done')[x.type],()=>finish(x),'small'),button(t('cal'),()=>calendar(x),'small'));
   if(x.type==='sub')c.append(button(t('how'),()=>cancel(x),'small'),button(t('toggle'),()=>{x.per={month:'year',year:'week',week:'month'}[x.per];store();home();},'small'));
-  c.append(photoButton(x),button(t('del'),()=>{items=items.filter(i=>i!==x);store();home();},'small'));nodes.push(c);}}
- if(list.length&&filter==='sub')nodes.push(limitCard(month),locked(p('cut'),cutScreen),locked(p('allCal'),allReminders),locked(p('report'),report));
+  c.append(...extraButtons(x),photoButton(x),button(t('del'),()=>{items=items.filter(i=>i!==x);store();home();},'small'));nodes.push(c);}}
+ if(list.length&&filter==='sub')nodes.push(limitCard(month),locked(p('cut'),cutScreen),locked(p('allCal'),allReminders),locked(p('family'),family),locked(p('report'),report));
  if(filter==='sub')nodes.push(locked(p('arrange'),arrange));
  const hasDemo=items.some(i=>i.demo);nodes.push(button(p(hasDemo?'noDemo':'demo'),()=>{items=hasDemo?items.filter(i=>!i.demo):items.concat(examples());store();home();}));
  nodes.push(...(filter==='sub'?[el('p','muted',t('how2')),subsLink('btn')]:[]),button(t('shot'),()=>file.click(),'main'),button(t('manual'),()=>form({})));
  screen(t('title'),tabs(),...nodes);}
 
-function finish(x){const value=x.type==='doc'?0:x.price*(x.type==='sub'?mult[x.per]:1);
+function finish(x){const value=x.type==='doc'?0:mine(x)*(x.type==='sub'?mult[x.per]:1);
  if(value&&!x.demo)saved[x.cur]=(saved[x.cur]||0)+value;items=items.filter(i=>i!==x);store();home();
  overlay(THEMES[theme].face,t(value?'hooray':'nice'),close=>{const list=[];
   if(value){const big=el('div','big'),num=el('span');big.append(num);countUp(num,value,x.cur);list.push(big);
-   if(x.type==='sub'){big.append(' '+t('perYear'));list.push(el('p','muted',x.name+': '+money(x.price,x.cur)+' / '+t(x.per)+' × '+mult[x.per]));}
+   if(x.type==='sub'){big.append(' '+t('perYear'));list.push(el('p','muted',x.name+': '+money(mine(x),x.cur)+' / '+t(x.per)+' × '+mult[x.per]));}
    if(x.demo)list.push(el('p','muted',p('demoNote')));else list.push(button(t('share'),share));}
   list.push(button(t('great'),close,'main'));return list;},true);}
 const MONTHS=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
@@ -393,7 +419,7 @@ async function read(images){
 function added(found,dead){
  const before=items.slice(),beforePending=pending.slice(),kept=[],held=[];
  for(const x of found){const i=items.findIndex(y=>!y.demo&&y.type===x.type&&y.name===x.name);
-  if(i>=0){items[i]={...items[i],...x};kept.push(x);}else if(pro||used()<FREE){items.push(x);kept.push(x);}else{held.push(x);hold(x);}}
+  if(i>=0){if(pro&&items[i].price>0&&x.price>items[i].price)x.was=items[i].price;items[i]={...items[i],...x};kept.push(x);}else if(pro||used()<FREE){items.push(x);kept.push(x);}else{held.push(x);hold(x);}}
  kept.forEach(x=>unhide(x.type));if(kept.length)filter=kept[0].type;store();home();
  overlay(kept.length||held.length?THEMES[theme].face:'👌',kept.length?t('found')(kept.length):held.length?p('full'):t('noActive'),close=>{
   const rows=kept.map(x=>el('p',null,KINDS[x.type].i+' '+x.name+(x.price?' · '+money(x.price,x.cur):'')+' · '+due(x).date.toLocaleDateString(lang)));
@@ -422,7 +448,7 @@ function form(d,note){
   if(!name.value.trim()||!date.value||date.value<iso(today())||(type.value==='sub'&&amount<=0)){err.textContent=t('need');return;}
   const item={type:type.value,name:name.value.trim(),price:Math.max(amount,0),cur:cur.value,per:per.value,date:date.value};if(!pro&&used()>=FREE){hold(item);store();return proScreen();}items.push(item);unhide(item.type);filter=item.type;store();home();
   overlay('⏰',t('saveOk'),close=>[el('p','muted',t('saveHint')),button(t('cal'),()=>{calendar(item);close();},'main'),button(t('later'),close)]);},'main'),button(t('back'),home));}
-function events(x){const days=new Set((pro?[7,1]:[LEAD[x.type]]).map(lead=>{const d=new Date(due(x).date);d.setDate(d.getDate()-lead);return iso(d<today()?today():d);}));
+function events(x){const days=new Set((x.trial?[3,1]:pro?[7,1]:[LEAD[x.type]]).map(lead=>{const d=new Date(due(x).date);d.setDate(d.getDate()-lead);return iso(d<today()?today():d);}));
  const title=t('remind')[x.type](x.name).replace(/([,;\\])/g,'\\$1');
  return[...days].flatMap(day=>['BEGIN:VEVENT','UID:'+Date.now()+Math.random().toString(36).slice(2)+'@dontlosemoney','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d{3}/g,''),'DTSTART:'+day.replaceAll('-','')+'T100000','DURATION:PT15M','SUMMARY:'+title,'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:'+title,'END:VALARM','END:VEVENT']);}
 const ics=list=>['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//DontLoseMoney//EN',...list.flatMap(events),'END:VCALENDAR'].join('\r\n');
