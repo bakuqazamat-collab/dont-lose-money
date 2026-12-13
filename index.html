@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Don't Lose Money</title>
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-title" content="Don't Lose">
+<meta name="theme-color" content="#14704a">
 <style>
 *{box-sizing:border-box}
 :root{--bg:#f4f3ef;--card:#fff;--ink:#191919;--mute:#6b6a66;--line:#e4e2dc;--acc:#1f7a4d;--on:#fff;--save:#e3f3da;--saveink:#27500a;--risk:#fff1d6;--r:14px}
@@ -28,6 +33,12 @@ input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width
 ol{padding-left:20px;margin:8px 0}
 button+.card{margin-top:12px}
 button:active{transform:scale(.97)}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:14px}
+.tile{background:var(--c);color:#fff;border-radius:12px;padding:8px 0;text-align:center;font-size:20px;line-height:1.3}
+.tile b{display:block;font-size:14px}
+.sec{display:flex;justify-content:space-between;gap:10px;background:var(--c);color:#fff;border-radius:12px;padding:10px 14px;margin:16px 0 8px;font-weight:600}
+.item{border-left:6px solid var(--c)}
+.logo{width:34px;height:34px;border-radius:9px;vertical-align:-8px;margin-right:8px}
 .themes{display:flex;gap:8px;align-items:center;margin-bottom:12px}
 .dot{width:30px;height:30px;margin:0;padding:0;border-radius:50%;border:2px solid var(--line)}
 .dot[aria-pressed=true]{border-color:var(--ink)}
@@ -50,17 +61,19 @@ button:active{transform:scale(.97)}
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <script>
 const T={
-en:{title:"Don't Lose Money",found:n=>'Added by itself: '+n,skipped:n=>'Inactive ones skipped: '+n,noActive:'No active subscriptions on this screenshot',monthly:'Counted as monthly.',undo:'Undo',toggle:'Change period',how2:'Take a screenshot of your subscriptions list and add it. Everything is filled in for you.',themes:{plain:'Classic',rose:'Soft',steel:'Dark'},hooray:'You saved it!',nice:'Done in time!',great:'Great, keep going',saveOk:'Reminder saved!',saveHint:'Add it to your phone calendar so you do not miss it.',later:'Later',savedSum:'You saved',riskSum:'At risk in the next 30 days',empty:'Nothing yet. Add a screenshot of a subscription, receipt, warranty, bill or document.',shot:'Add screenshot',manual:'Add manually',reading:'Reading your screenshot…',fail:'Could not read everything. Check the fields.',check:'Check and save',type:'What is it',name:'Name',price:'Amount (optional for documents)',cur:'Currency',per:'Billed every',week:'week',month:'month',year:'year',date:'Deadline or next charge',save:'Save reminder',back:'Back',need:'Enter a name and a date from today on. A subscription also needs an amount.',today:'today',inDays:n=>'in '+n+' days',late:n=>n+' days overdue',cal:'Add to calendar',del:'Remove',share:'Share my result',copied:'Copied. Paste it to a friend.',shareText:s=>'I saved '+s+" with Don't Lose Money.",limit:'Free plan holds 5 reminders. Unlimited will be $2 a month or $15 a year (not sold in this test).',
+en:{title:"Don't Lose Money",sections:{sub:'Subscriptions',bill:'Fines and bills',ret:'Returns',war:'Warranties',doc:'Documents'},found:n=>'Added by itself: '+n,skipped:n=>'Inactive ones skipped: '+n,noActive:'No active subscriptions on this screenshot',monthly:'Counted as monthly.',undo:'Undo',toggle:'Change period',how2:'Take a screenshot of your subscriptions list and add it. Everything is filled in for you.',themes:{plain:'Classic',rose:'Soft',steel:'Dark'},hooray:'You saved it!',nice:'Done in time!',great:'Great, keep going',saveOk:'Reminder saved!',saveHint:'Add it to your phone calendar so you do not miss it.',later:'Later',savedSum:'You saved',riskSum:'At risk in the next 30 days',empty:'Nothing yet. Add a screenshot of a subscription, receipt, warranty, bill or document.',shot:'Add screenshot',manual:'Add manually',reading:'Reading your screenshot…',fail:'Could not read everything. Check the fields.',check:'Check and save',type:'What is it',name:'Name',price:'Amount (optional for documents)',cur:'Currency',per:'Billed every',week:'week',month:'month',year:'year',date:'Deadline or next charge',save:'Save reminder',back:'Back',need:'Enter a name and a date from today on. A subscription also needs an amount.',today:'today',inDays:n=>'in '+n+' days',late:n=>n+' days overdue',cal:'Add to calendar',del:'Remove',share:'Share my result',copied:'Copied. Paste it to a friend.',shareText:s=>'I saved '+s+" with Don't Lose Money.",limit:'Free plan holds 5 reminders. Unlimited will be $2 a month or $15 a year (not sold in this test).',
 types:{sub:'Subscription',ret:'Return',war:'Warranty',bill:'Bill or fine',doc:'Document or insurance'},
 done:{sub:'I cancelled it',ret:'I returned it',war:'Repaired for free',bill:'Paid on time',doc:'Renewed'},
 remind:{sub:n=>'Cancel '+n+' before you are charged',ret:n=>'Return '+n+' while you still can',war:n=>'Warranty for '+n+' ends soon',bill:n=>'Pay '+n+' before the late fee',doc:n=>'Renew '+n},
 open:'Open my subscriptions',how:'How to cancel',ios:['Open the subscriptions page','Choose the service','Tap Cancel Subscription'],and:['Open the subscriptions page','Choose the service','Tap Cancel subscription'],site:'Paid on a website? Cancel in your account there.'},
-ru:{title:'Не потеряй деньги',found:n=>'Добавил сам: '+n,skipped:n=>'Неактивные пропустил: '+n,noActive:'На скриншоте нет активных подписок',monthly:'Посчитал как помесячные.',undo:'Отменить',toggle:'Сменить период',how2:'Сделай скриншот списка подписок и добавь его. Всё заполнится само.',themes:{plain:'Обычный',rose:'Нежный',steel:'Тёмный'},hooray:'Деньги остались у тебя!',nice:'Успел вовремя!',great:'Отлично, дальше',saveOk:'Напоминание сохранено!',saveHint:'Добавь в календарь телефона, чтобы не пропустить.',later:'Позже',savedSum:'Ты сберёг',riskSum:'Под угрозой в ближайшие 30 дней',empty:'Пока пусто. Добавь скриншот подписки, чека, гарантии, счёта или документа.',shot:'Добавить скриншот',manual:'Добавить вручную',reading:'Читаю скриншот…',fail:'Прочиталось не всё. Проверь поля.',check:'Проверь и сохрани',type:'Что это',name:'Название',price:'Сумма (для документов не обязательно)',cur:'Валюта',per:'Списывают каждый',week:'неделя',month:'месяц',year:'год',date:'Крайний срок или следующее списание',save:'Сохранить напоминание',back:'Назад',need:'Нужны название и дата не раньше сегодняшней. Для подписки ещё сумма.',today:'сегодня',inDays:n=>'через '+n+' дн.',late:n=>'просрочено на '+n+' дн.',cal:'В календарь',del:'Удалить',share:'Поделиться результатом',copied:'Скопировано. Отправь другу.',shareText:s=>'Я сберёг '+s+' с приложением «Не потеряй деньги».',limit:'Бесплатно до 5 напоминаний. Без ограничений будет $2 в месяц или $15 в год (в пробной версии не продаётся).',
+ru:{title:'Не потеряй деньги',sections:{sub:'Подписки',bill:'Штрафы и счета',ret:'Возвраты',war:'Гарантии',doc:'Документы'},found:n=>'Добавил сам: '+n,skipped:n=>'Неактивные пропустил: '+n,noActive:'На скриншоте нет активных подписок',monthly:'Посчитал как помесячные.',undo:'Отменить',toggle:'Сменить период',how2:'Сделай скриншот списка подписок и добавь его. Всё заполнится само.',themes:{plain:'Обычный',rose:'Нежный',steel:'Тёмный'},hooray:'Деньги остались у тебя!',nice:'Успел вовремя!',great:'Отлично, дальше',saveOk:'Напоминание сохранено!',saveHint:'Добавь в календарь телефона, чтобы не пропустить.',later:'Позже',savedSum:'Ты сберёг',riskSum:'Под угрозой в ближайшие 30 дней',empty:'Пока пусто. Добавь скриншот подписки, чека, гарантии, счёта или документа.',shot:'Добавить скриншот',manual:'Добавить вручную',reading:'Читаю скриншот…',fail:'Прочиталось не всё. Проверь поля.',check:'Проверь и сохрани',type:'Что это',name:'Название',price:'Сумма (для документов не обязательно)',cur:'Валюта',per:'Списывают каждый',week:'неделя',month:'месяц',year:'год',date:'Крайний срок или следующее списание',save:'Сохранить напоминание',back:'Назад',need:'Нужны название и дата не раньше сегодняшней. Для подписки ещё сумма.',today:'сегодня',inDays:n=>'через '+n+' дн.',late:n=>'просрочено на '+n+' дн.',cal:'В календарь',del:'Удалить',share:'Поделиться результатом',copied:'Скопировано. Отправь другу.',shareText:s=>'Я сберёг '+s+' с приложением «Не потеряй деньги».',limit:'Бесплатно до 5 напоминаний. Без ограничений будет $2 в месяц или $15 в год (в пробной версии не продаётся).',
 types:{sub:'Подписка',ret:'Возврат покупки',war:'Гарантия',bill:'Счёт или штраф',doc:'Документ или страховка'},
 done:{sub:'Я отменил',ret:'Я вернул',war:'Починили бесплатно',bill:'Оплатил вовремя',doc:'Продлил'},
 remind:{sub:n=>'Отмени '+n+', пока не списали',ret:n=>'Верни '+n+', пока принимают',war:n=>'Гарантия на '+n+' скоро кончится',bill:n=>'Оплати '+n+' без пени',doc:n=>'Продли '+n},
 open:'Открыть мои подписки',how:'Как отменить',ios:['Открой страницу подписок','Выбери сервис','Нажми «Отменить подписку»'],and:['Открой страницу подписок','Выбери сервис','Нажми «Отменить подписку»'],site:'Платил на сайте? Отменяй в личном кабинете там.'}};
 const LEAD={sub:1,ret:2,war:14,bill:2,doc:30};
+const KINDS={sub:{c:'#1f8a53',i:'🔁'},bill:{c:'#d33a37',i:'🚨'},ret:{c:'#d9730d',i:'📦'},war:{c:'#2b6fd6',i:'🛠️'},doc:{c:'#7a4fc9',i:'📄'}};
+const paint=(node,type)=>(node.style.setProperty('--c',KINDS[type].c),node);
 const mult={week:52,month:12,year:1};
 const load=(k,d)=>{try{return JSON.parse(localStorage[k])??d;}catch(e){return d;}};
 let lang=localStorage.lang||(navigator.language.startsWith('ru')?'ru':'en');
@@ -86,7 +99,7 @@ function due(x){const now=today(),base=new Date(x.date+'T00:00');let d=base;
  return{date:d,days:Math.round((d-now)/864e5)};}
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
 function button(text,fn,cls){const b=el('button',cls,text);b.onclick=fn;return b;}
-function screen(title,...nodes){app.replaceChildren();document.documentElement.lang=lang;const top=el('div','top');top.append(el('h1',null,title),button(lang==='ru'?'EN':'RU',()=>{lang=lang==='ru'?'en':'ru';localStorage.lang=lang;home();},'small'));app.append(top,...nodes);}
+function screen(title,...nodes){app.replaceChildren();document.documentElement.lang=lang;const top=el('div','top'),h=el('h1',null,title),logo=el('img','logo');logo.src='icon-192.png';logo.alt='';h.prepend(logo);top.append(h,button(lang==='ru'?'EN':'RU',()=>{lang=lang==='ru'?'en':'ru';localStorage.lang=lang;home();},'small'));app.append(top,...nodes);}
 function picker(){const row=el('div','themes');for(const k of Object.keys(THEMES)){const b=button('',()=>{setTheme(k);home();},'dot');b.style.background=THEMES[k].color;b.setAttribute('aria-label',t('themes')[k]);b.setAttribute('aria-pressed',k===theme);row.append(b);}row.append(el('span','muted',t('themes')[theme]));return row;}
 function store(){localStorage.items=JSON.stringify(items);localStorage.saved=JSON.stringify(saved);}
 function summary(cls,label,value){const c=el('div','card '+cls);c.append(el('div',null,label),el('div','big',value));return c;}
@@ -99,13 +112,19 @@ function home(){
  if(Object.keys(saved).length)nodes.push(button(t('share'),share));
  nodes.push(summary('risk',t('riskSum'),sums(risk)));
  if(!list.length)nodes.push(el('p','muted',t('empty')));
- for(const{x,n}of list){const c=el('div','card'),r=el('div','row'),left=el('div');
+ const tiles=el('div','tiles');
+ for(const k in KINDS){const count=list.filter(i=>i.x.type===k).length,tile=paint(el('div','tile',KINDS[k].i),k);tile.title=t('sections')[k];tile.append(el('b',null,count));tiles.append(tile);}
+ nodes.splice(1,0,tiles);
+ for(const k in KINDS){const group=list.filter(i=>i.x.type===k);if(!group.length)continue;
+ const total={};group.forEach(i=>{if(i.x.price>0)total[i.x.cur]=(total[i.x.cur]||0)+i.x.price;});
+ const head=paint(el('div','sec'),k);head.append(el('span',null,KINDS[k].i+' '+t('sections')[k]),el('span',null,Object.keys(total).length?sums(total):''));nodes.push(head);
+ for(const{x,n}of group){const c=paint(el('div','card item'),k),r=el('div','row'),left=el('div');
   const when=n.days<0?t('late')(-n.days):n.days?t('inDays')(n.days):t('today');
   left.append(el('strong',null,x.name),el('div',n.days<=LEAD[x.type]?'muted warn':'muted',t('types')[x.type]+' · '+when+' · '+n.date.toLocaleDateString(lang)));
   r.append(left,el('div',null,x.price?money(x.price,x.cur)+(x.type==='sub'?' / '+t(x.per):''):''));
   c.append(r,button(t('done')[x.type],()=>finish(x),'small'),button(t('cal'),()=>calendar(x),'small'));
   if(x.type==='sub')c.append(button(t('how'),()=>cancel(x),'small'),button(t('toggle'),()=>{x.per={month:'year',year:'week',week:'month'}[x.per];store();home();},'small'));
-  c.append(button(t('del'),()=>{items=items.filter(i=>i!==x);store();home();},'small'));nodes.push(c);}
+  c.append(button(t('del'),()=>{items=items.filter(i=>i!==x);store();home();},'small'));nodes.push(c);}}
  nodes.push(el('p','muted',t('how2')),subsLink('btn'),button(t('shot'),()=>file.click(),'main'),button(t('manual'),()=>form({})));
  screen(t('title'),...nodes);}
 
@@ -125,13 +144,13 @@ function findDate(text){
  if(m=text.match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? (\d{1,2}),? (20\d\d)/i))return make(+m[3],MONTHS.indexOf(m[1].toLowerCase()),+m[2]);
  if(m=text.match(/\b(\d{1,2}) (jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? (20\d\d)/i))return make(+m[3],MONTHS.indexOf(m[2].toLowerCase()),+m[1]);
  if(m=text.match(/(\d{1,4})[\s-]*(?:days?|дн|день|дня|дней)/i)){const x=today();x.setDate(x.getDate()+ +m[1]);return iso(x);}
- return'';}
+ return listDate(text);}
 function parse(text){
  const lines=text.split('\n').map(x=>x.trim()).filter(x=>x.length>1);
  const out={name:(lines[0]||'').slice(0,40),date:findDate(text)};
- out.type=/warranty|guarantee|гаранти/i.test(text)?'war':/passport|insurance|policy|licen[cs]e|паспорт|страхов|удостоверен/i.test(text)?'doc':/return|refund|возврат|вернуть/i.test(text)?'ret':/subscri|trial|per (week|month|year)|\/(wk|mo|yr)|подписк|пробн/i.test(text)?'sub':/invoice|bill|fine|due|счет|счёт|штраф|оплатить/i.test(text)?'bill':'sub';
- const m=text.match(/([$€£₽₼])\s?(\d+(?:[.,]\d{1,2})?)/)||text.match(/(\d+(?:[.,]\d{1,2})?)\s?([$€£₽₼]|USD|EUR|AZN|RUB)/i);
- if(m){const first=isNaN(m[1][0]);out.cur=(first?m[1]:m[2]).toUpperCase();out.price=parseFloat((first?m[2]:m[1]).replace(',','.'));
+ out.type=/штраф|\bfine\b|penalty|c[əe]rim[əe]/i.test(text)?'bill':/warranty|guarantee|гаранти/i.test(text)?'war':/passport|insurance|policy|licen[cs]e|паспорт|страхов|удостоверен/i.test(text)?'doc':/return|refund|возврат|вернуть/i.test(text)?'ret':/subscri|trial|per (week|month|year)|\/(wk|mo|yr)|подписк|пробн/i.test(text)?'sub':/invoice|bill|fine|due|счет|счёт|штраф|оплатить/i.test(text)?'bill':'sub';
+ const m=text.match(/([$€£₽₼])\s?(\d+(?:[.,]\d{1,2})?)/)||text.match(/(\d+(?:[.,]\d{1,2})?)\s?([$€£₽₼]|USD|EUR|AZN|RUB|руб|манат)/i);
+ if(m){const first=isNaN(m[1][0]);out.cur=(first?m[1]:m[2]).toUpperCase().replace('РУБ','₽').replace('МАНАТ','AZN');out.price=parseFloat((first?m[2]:m[1]).replace(',','.'));
   const near=text.slice(m.index,m.index+60);out.per=/week|wk|нед/i.test(near)?'week':/year|yr|annual|год/i.test(near)?'year':'month';}
  return out;}
 file.onchange=()=>{const files=[...file.files];file.value='';if(files.length)read(files);};
@@ -185,7 +204,7 @@ function added(found,dead){
  for(const x of found){items=items.filter(i=>!(i.type===x.type&&i.name===x.name));items.push(x);}
  store();home();
  overlay(found.length?THEMES[theme].face:'👌',found.length?t('found')(found.length):t('noActive'),close=>{
-  const rows=found.map(x=>el('p',null,x.name+(x.price?' · '+money(x.price,x.cur):'')+' · '+due(x).date.toLocaleDateString(lang)));
+  const rows=found.map(x=>el('p',null,KINDS[x.type].i+' '+x.name+(x.price?' · '+money(x.price,x.cur):'')+' · '+due(x).date.toLocaleDateString(lang)));
   if(found.some(x=>x.type==='sub'))rows.push(el('p','muted',t('monthly')));
   if(dead)rows.push(el('p','muted',t('skipped')(dead)));
   rows.push(button(t('great'),close,'main'));
