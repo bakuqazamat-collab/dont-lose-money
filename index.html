@@ -39,6 +39,8 @@ button:active{transform:scale(.97)}
 .sec{display:flex;justify-content:space-between;gap:10px;background:var(--c);color:#fff;border-radius:12px;padding:10px 14px;margin:16px 0 8px;font-weight:600}
 .item{border-left:6px solid var(--c)}
 .logo{width:34px;height:34px;border-radius:9px;vertical-align:-8px;margin-right:8px}
+.lang{width:auto;padding:6px 8px;font-size:13px}.name{display:flex;align-items:center;gap:8px}.letter{flex:none;width:30px;height:30px;border-radius:9px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600}
+.welcome{text-align:center;padding:36px 18px}.welcome h1{margin:10px 0}.welcome p{font-size:16px}.dots{color:var(--acc);letter-spacing:2px}
 .themes{display:flex;gap:8px;align-items:center;margin-bottom:12px}
 .dot{width:30px;height:30px;margin:0;padding:0;border-radius:50%;border:2px solid var(--line)}
 .dot[aria-pressed=true]{border-color:var(--ink)}
@@ -71,12 +73,28 @@ types:{sub:'Подписка',ret:'Возврат покупки',war:'Гара�
 done:{sub:'Я отменил',ret:'Я вернул',war:'Починили бесплатно',bill:'Оплатил вовремя',doc:'Продлил'},
 remind:{sub:n=>'Отмени '+n+', пока не списали',ret:n=>'Верни '+n+', пока принимают',war:n=>'Гарантия на '+n+' скоро кончится',bill:n=>'Оплати '+n+' без пени',doc:n=>'Продли '+n},
 open:'Открыть мои подписки',how:'Как отменить',ios:['Открой страницу подписок','Выбери сервис','Нажми «Отменить подписку»'],and:['Открой страницу подписок','Выбери сервис','Нажми «Отменить подписку»'],site:'Платил на сайте? Отменяй в личном кабинете там.'}};
+T.az={title:'Pulunu itirmə',sections:{sub:'Abunəliklər',bill:'Cərimələr və hesablar',ret:'Qaytarmalar',war:'Zəmanətlər',doc:'Sənədlər'},found:n=>'Özü əlavə etdi: '+n,skipped:n=>'Aktiv olmayanlar buraxıldı: '+n,noActive:'Bu ekran şəklində aktiv abunəlik yoxdur',monthly:'Aylıq hesablandı.',undo:'Geri qaytar',toggle:'Müddəti dəyiş',how2:'Abunəliklər siyahısının ekran şəklini çək və əlavə et. Hər şey özü doldurulur.',themes:{plain:'Adi',rose:'Zərif',steel:'Tünd'},hooray:'Pul səndə qaldı!',nice:'Vaxtında etdin!',great:'Əla, davam',saveOk:'Xatırlatma saxlandı!',saveHint:'Unutmamaq üçün telefonun təqviminə əlavə et.',later:'Sonra',savedSum:'Qənaət etdin',riskSum:'Növbəti 30 gündə risk altında',empty:'Hələ boşdur. Abunəlik, çek, zəmanət, hesab və ya sənədin ekran şəklini əlavə et.',shot:'Ekran şəkli əlavə et',manual:'Əl ilə əlavə et',reading:'Ekran şəkli oxunur…',fail:'Hər şey oxunmadı. Xanaları yoxla.',check:'Yoxla və saxla',type:'Bu nədir',name:'Ad',price:'Məbləğ (sənəd üçün vacib deyil)',cur:'Valyuta',per:'Nə qədərdən bir tutulur',week:'həftə',month:'ay',year:'il',date:'Son tarix və ya növbəti ödəniş',save:'Xatırlatmanı saxla',back:'Geri',need:'Ad və bu gündən gec olmayan tarix lazımdır. Abunəlik üçün məbləğ də.',today:'bu gün',inDays:n=>n+' gündən sonra',late:n=>n+' gün gecikib',cal:'Təqvimə',del:'Sil',share:'Nəticəni paylaş',copied:'Kopyalandı. Dostuna göndər.',shareText:s=>'«Pulunu itirmə» ilə '+s+' qənaət etdim.',
+types:{sub:'Abunəlik',ret:'Qaytarma',war:'Zəmanət',bill:'Hesab və ya cərimə',doc:'Sənəd və ya sığorta'},done:{sub:'Ləğv etdim',ret:'Qaytardım',war:'Pulsuz təmir edildi',bill:'Vaxtında ödədim',doc:'Yenilədim'},remind:{sub:n=>'Pul tutulmamış '+n+' abunəliyini ləğv et',ret:n=>n+' – hələ qəbul edirlər, qaytar',war:n=>n+' zəmanəti tezliklə bitir',bill:n=>n+' – cərimə artmamış ödə',doc:n=>n+' – yenilə'},
+open:'Abunəliklərimi aç',how:'Necə ləğv etməli',ios:['Abunəlik səhifəsini aç','Xidməti seç','«Abunəliyi ləğv et» düyməsini bas'],and:['Abunəlik səhifəsini aç','Xidməti seç','«Abunəliyi ləğv et» düyməsini bas'],site:'Saytda ödəmisən? Oradakı şəxsi kabinetdən ləğv et.'};
+T.tr={title:'Paranı kaybetme',sections:{sub:'Abonelikler',bill:'Cezalar ve faturalar',ret:'İadeler',war:'Garantiler',doc:'Belgeler'},found:n=>'Kendi ekledi: '+n,skipped:n=>'Aktif olmayanlar atlandı: '+n,noActive:'Bu ekran görüntüsünde aktif abonelik yok',monthly:'Aylık sayıldı.',undo:'Geri al',toggle:'Süreyi değiştir',how2:'Abonelik listenin ekran görüntüsünü al ve ekle. Her şey kendiliğinden dolar.',themes:{plain:'Klasik',rose:'Yumuşak',steel:'Koyu'},hooray:'Paran sende kaldı!',nice:'Tam zamanında!',great:'Harika, devam',saveOk:'Hatırlatma kaydedildi!',saveHint:'Unutmamak için telefon takvimine ekle.',later:'Sonra',savedSum:'Biriktirdiğin',riskSum:'Önümüzdeki 30 günde risk altında',empty:'Henüz boş. Abonelik, fiş, garanti, fatura veya belge ekran görüntüsü ekle.',shot:'Ekran görüntüsü ekle',manual:'Elle ekle',reading:'Ekran görüntüsü okunuyor…',fail:'Her şey okunamadı. Alanları kontrol et.',check:'Kontrol et ve kaydet',type:'Bu nedir',name:'Ad',price:'Tutar (belgeler için zorunlu değil)',cur:'Para birimi',per:'Ne sıklıkla çekiliyor',week:'hafta',month:'ay',year:'yıl',date:'Son tarih veya sonraki ödeme',save:'Hatırlatmayı kaydet',back:'Geri',need:'Ad ve bugünden itibaren bir tarih gerekli. Abonelik için tutar da.',today:'bugün',inDays:n=>n+' gün sonra',late:n=>n+' gün gecikti',cal:'Takvime',del:'Sil',share:'Sonucumu paylaş',copied:'Kopyalandı. Arkadaşına gönder.',shareText:s=>'«Paranı kaybetme» ile '+s+' biriktirdim.',
+types:{sub:'Abonelik',ret:'İade',war:'Garanti',bill:'Fatura veya ceza',doc:'Belge veya sigorta'},done:{sub:'İptal ettim',ret:'İade ettim',war:'Ücretsiz onarıldı',bill:'Zamanında ödedim',doc:'Yeniledim'},remind:{sub:n=>'Para çekilmeden '+n+' aboneliğini iptal et',ret:n=>n+' ürününü süre bitmeden iade et',war:n=>n+' garantisi yakında bitiyor',bill:n=>n+' – gecikme cezasından önce öde',doc:n=>n+' – yenile'},
+open:'Aboneliklerimi aç',how:'Nasıl iptal edilir',ios:['Abonelikler sayfasını aç','Hizmeti seç','«Aboneliği iptal et» düğmesine bas'],and:['Abonelikler sayfasını aç','Hizmeti seç','«Aboneliği iptal et» düğmesine bas'],site:'Web sitesinden mi ödedin? Oradaki hesabından iptal et.'};
+T.es={title:'No pierdas dinero',sections:{sub:'Suscripciones',bill:'Multas y facturas',ret:'Devoluciones',war:'Garantías',doc:'Documentos'},found:n=>'Añadidos solos: '+n,skipped:n=>'Inactivas omitidas: '+n,noActive:'No hay suscripciones activas en esta captura',monthly:'Contadas como mensuales.',undo:'Deshacer',toggle:'Cambiar periodo',how2:'Haz una captura de tu lista de suscripciones y añádela. Todo se rellena solo.',themes:{plain:'Clásico',rose:'Suave',steel:'Oscuro'},hooray:'¡Tu dinero se queda contigo!',nice:'¡A tiempo!',great:'Genial, seguir',saveOk:'¡Recordatorio guardado!',saveHint:'Añádelo al calendario del teléfono para no olvidarlo.',later:'Luego',savedSum:'Has ahorrado',riskSum:'En riesgo en los próximos 30 días',empty:'Aún no hay nada. Añade una captura de una suscripción, recibo, garantía, factura o documento.',shot:'Añadir captura',manual:'Añadir a mano',reading:'Leyendo tu captura…',fail:'No se pudo leer todo. Revisa los campos.',check:'Revisa y guarda',type:'Qué es',name:'Nombre',price:'Importe (opcional en documentos)',cur:'Moneda',per:'Se cobra cada',week:'semana',month:'mes',year:'año',date:'Fecha límite o próximo cobro',save:'Guardar recordatorio',back:'Atrás',need:'Pon un nombre y una fecha desde hoy. Una suscripción necesita también el importe.',today:'hoy',inDays:n=>'en '+n+' días',late:n=>n+' días de retraso',cal:'Al calendario',del:'Quitar',share:'Compartir mi resultado',copied:'Copiado. Pégalo a un amigo.',shareText:s=>'He ahorrado '+s+' con «No pierdas dinero».',
+types:{sub:'Suscripción',ret:'Devolución',war:'Garantía',bill:'Factura o multa',doc:'Documento o seguro'},done:{sub:'La cancelé',ret:'Lo devolví',war:'Reparado gratis',bill:'Pagada a tiempo',doc:'Renovado'},remind:{sub:n=>'Cancela '+n+' antes de que te cobren',ret:n=>'Devuelve '+n+' mientras puedas',war:n=>'La garantía de '+n+' acaba pronto',bill:n=>'Paga '+n+' antes del recargo',doc:n=>'Renueva '+n},
+open:'Abrir mis suscripciones',how:'Cómo cancelar',ios:['Abre la página de suscripciones','Elige el servicio','Pulsa «Cancelar suscripción»'],and:['Abre la página de suscripciones','Elige el servicio','Pulsa «Cancelar suscripción»'],site:'¿Pagaste en una web? Cancela desde tu cuenta allí.'};
+const EXTRA={
+en:{cost:'Your subscriptions cost',perYear:'a year',perMonth:'a month',backup:'Save a copy of my data',restore:'Restore from a copy',replace:'Replace the data on this phone with the copy?',badFile:'This is not a copy from this app.',restored:'Data restored',start:'Start',next:'Next',skip:'Skip',welcome:[['📸','Take a screenshot','Subscriptions, a fine, a receipt. Add it and the app fills in everything itself.'],['🗂️','All in its place','Subscriptions, fines, returns, warranties and documents each have their own color.'],['⏰','Never pay extra','Add a reminder to your calendar. Your data stays only on your phone.']]},
+ru:{cost:'На подписки уходит',perYear:'в год',perMonth:'в месяц',backup:'Сохранить копию данных',restore:'Восстановить из копии',replace:'Заменить данные на этом телефоне копией?',badFile:'Это не копия из этого приложения.',restored:'Данные восстановлены',start:'Начать',next:'Дальше',skip:'Пропустить',welcome:[['📸','Сделай скриншот','Подписки, штраф, чек. Добавь его, и приложение всё заполнит само.'],['🗂️','Всё по местам','Подписки, штрафы, возвраты, гарантии и документы — у каждого свой цвет.'],['⏰','Не плати лишнего','Добавь напоминание в календарь. Данные остаются только в твоём телефоне.']]},
+az:{cost:'Abunəliklərə gedən pul',perYear:'ildə',perMonth:'ayda',backup:'Məlumatların surətini saxla',restore:'Surətdən bərpa et',replace:'Bu telefondakı məlumatlar surətlə əvəz edilsin?',badFile:'Bu, bu tətbiqin surəti deyil.',restored:'Məlumatlar bərpa edildi',start:'Başla',next:'İrəli',skip:'Keç',welcome:[['📸','Ekran şəkli çək','Abunəliklər, cərimə, çek. Əlavə et, tətbiq hər şeyi özü doldurur.'],['🗂️','Hər şey öz yerində','Abunəlik, cərimə, qaytarma, zəmanət və sənədlərin hər birinin öz rəngi var.'],['⏰','Artıq pul ödəmə','Xatırlatmanı təqvimə əlavə et. Məlumatlar yalnız sənin telefonunda qalır.']]},
+tr:{cost:'Aboneliklere giden para',perYear:'yılda',perMonth:'ayda',backup:'Verilerin kopyasını kaydet',restore:'Kopyadan geri yükle',replace:'Bu telefondaki veriler kopyayla değiştirilsin mi?',badFile:'Bu, bu uygulamanın kopyası değil.',restored:'Veriler geri yüklendi',start:'Başla',next:'İleri',skip:'Atla',welcome:[['📸','Ekran görüntüsü al','Abonelikler, ceza, fiş. Ekle, uygulama her şeyi kendi doldursun.'],['🗂️','Her şey yerli yerinde','Abonelik, ceza, iade, garanti ve belgelerin her birinin kendi rengi var.'],['⏰','Fazla ödeme','Hatırlatmayı takvime ekle. Veriler sadece senin telefonunda kalır.']]},
+es:{cost:'Tus suscripciones cuestan',perYear:'al año',perMonth:'al mes',backup:'Guardar copia de mis datos',restore:'Restaurar desde una copia',replace:'¿Reemplazar los datos de este teléfono con la copia?',badFile:'No es una copia de esta aplicación.',restored:'Datos restaurados',start:'Empezar',next:'Siguiente',skip:'Saltar',welcome:[['📸','Haz una captura','Suscripciones, una multa, un recibo. Añádela y la app lo rellena todo.'],['🗂️','Todo en su sitio','Suscripciones, multas, devoluciones, garantías y documentos, cada uno con su color.'],['⏰','No pagues de más','Añade el recordatorio al calendario. Tus datos se quedan solo en tu teléfono.']]}};
+for(const k in EXTRA)Object.assign(T[k],EXTRA[k]);
 const LEAD={sub:1,ret:2,war:14,bill:2,doc:30};
 const KINDS={sub:{c:'#1f8a53',i:'🔁'},bill:{c:'#d33a37',i:'🚨'},ret:{c:'#d9730d',i:'📦'},war:{c:'#2b6fd6',i:'🛠️'},doc:{c:'#7a4fc9',i:'📄'}};
 const paint=(node,type)=>(node.style.setProperty('--c',KINDS[type].c),node);
 const mult={week:52,month:12,year:1};
 const load=(k,d)=>{try{return JSON.parse(localStorage[k])??d;}catch(e){return d;}};
-let lang=localStorage.lang||(navigator.language.startsWith('ru')?'ru':'en');
+let lang=T[localStorage.lang]?localStorage.lang:T[navigator.language.slice(0,2)]?navigator.language.slice(0,2):'en';
 let items=load('items',[]),saved=load('saved',{});
 const THEMES={plain:{color:'#1f7a4d',face:'🤑',rain:['🪙','💵','✨']},rose:{color:'#c2366b',face:'🥳',rain:['💖','🌸','🪙']},steel:{color:'#11151b',face:'😎',rain:['💰','⚡','🪙']}};
 let theme=THEMES[localStorage.theme]?localStorage.theme:'plain';
@@ -99,7 +117,23 @@ function due(x){const now=today(),base=new Date(x.date+'T00:00');let d=base;
  return{date:d,days:Math.round((d-now)/864e5)};}
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
 function button(text,fn,cls){const b=el('button',cls,text);b.onclick=fn;return b;}
-function screen(title,...nodes){app.replaceChildren();document.documentElement.lang=lang;const top=el('div','top'),h=el('h1',null,title),logo=el('img','logo');logo.src='icon-192.png';logo.alt='';h.prepend(logo);top.append(h,button(lang==='ru'?'EN':'RU',()=>{lang=lang==='ru'?'en':'ru';localStorage.lang=lang;home();},'small'));app.append(top,...nodes);}
+function screen(title,...nodes){app.replaceChildren();document.documentElement.lang=lang;const top=el('div','top'),h=el('h1',null,title),logo=el('img','logo');logo.src='icon-192.png';logo.alt='';h.prepend(logo);top.append(h,langs(home));app.append(top,...nodes);}
+function langs(again){const s=el('select','lang');for(const[v,n]of[['en','EN'],['ru','RU'],['az','AZ'],['tr','TR'],['es','ES']]){const o=el('option',null,n);o.value=v;s.append(o);}s.value=lang;s.setAttribute('aria-label','Language');s.onchange=()=>{lang=localStorage.lang=s.value;again();};return s;}
+function welcome(step=0){const[face,title,text]=t('welcome')[step],last=step===2,box=el('div','card welcome');
+ box.append(el('div','face',face),el('h1',null,title),el('p','muted',text),el('div','dots',[0,1,2].map(i=>i===step?'●':'○').join(' ')));
+ const done=()=>{localStorage.seen=1;home();};
+ screen(t('title'),box,button(t(last?'start':'next'),()=>last?done():welcome(step+1),'main'));
+ if(!last)app.append(button(t('skip'),done));
+ app.querySelector('.lang').replaceWith(langs(()=>welcome(step)));}
+function backup(){const f=new File([JSON.stringify({app:'dontlosemoney',items,saved})],'dont-lose-money-copy.json',{type:'application/json'});
+ if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f]}).catch(()=>{});
+ const a=el('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();}
+function unpack(text){const d=JSON.parse(text);if(d.app!=='dontlosemoney'||!Array.isArray(d.items))throw 0;
+ const ok=d.items.every(x=>x&&KINDS[x.type]&&typeof x.name==='string'&&/^\d{4}-\d\d-\d\d$/.test(x.date)&&typeof x.price==='number'&&typeof x.cur==='string'&&mult[x.per]);
+ if(!ok||!Object.values(d.saved||{}).every(v=>typeof v==='number'))throw 0;return d;}
+function restoreButton(){const input=el('input');input.type='file';input.accept='.json,application/json';
+ input.onchange=async()=>{try{const d=unpack(await input.files[0].text());if(items.length&&!confirm(t('replace')))return;items=d.items;saved=d.saved||{};store();home();overlay('✅',t('restored'),close=>[button(t('great'),close,'main')]);}catch(e){alert(t('badFile'));}};
+ const b=button(t('restore'),()=>input.click());b.append(input);input.onclick=e=>e.stopPropagation();return b;}
 function picker(){const row=el('div','themes');for(const k of Object.keys(THEMES)){const b=button('',()=>{setTheme(k);home();},'dot');b.style.background=THEMES[k].color;b.setAttribute('aria-label',t('themes')[k]);b.setAttribute('aria-pressed',k===theme);row.append(b);}row.append(el('span','muted',t('themes')[theme]));return row;}
 function store(){localStorage.items=JSON.stringify(items);localStorage.saved=JSON.stringify(saved);}
 function summary(cls,label,value){const c=el('div','card '+cls);c.append(el('div',null,label),el('div','big',value));return c;}
@@ -110,6 +144,8 @@ function home(){
  left.append(...hero.childNodes);hero.append(left,el('div','pig',total>=500?'🏆':total>=100?'💰':total>0?THEMES[theme].face:'💵'));
  const nodes=[picker(),hero];
  if(Object.keys(saved).length)nodes.push(button(t('share'),share));
+ const year={},month={};list.filter(i=>i.x.type==='sub').forEach(i=>{const v=i.x.price*mult[i.x.per];year[i.x.cur]=(year[i.x.cur]||0)+v;month[i.x.cur]=(month[i.x.cur]||0)+v/12;});
+ if(Object.keys(year).length){const c=summary('cost',t('cost'),sums(year)+' '+t('perYear'));c.append(el('div','muted',sums(month)+' '+t('perMonth')));nodes.push(c);}
  nodes.push(summary('risk',t('riskSum'),sums(risk)));
  if(!list.length)nodes.push(el('p','muted',t('empty')));
  const tiles=el('div','tiles');
@@ -120,12 +156,12 @@ function home(){
  const head=paint(el('div','sec'),k);head.append(el('span',null,KINDS[k].i+' '+t('sections')[k]),el('span',null,Object.keys(total).length?sums(total):''));nodes.push(head);
  for(const{x,n}of group){const c=paint(el('div','card item'),k),r=el('div','row'),left=el('div');
   const when=n.days<0?t('late')(-n.days):n.days?t('inDays')(n.days):t('today');
-  left.append(el('strong',null,x.name),el('div',n.days<=LEAD[x.type]?'muted warn':'muted',t('types')[x.type]+' · '+when+' · '+n.date.toLocaleDateString(lang)));
+  const head2=el('div','name');head2.append(el('span','letter',[...x.name][0].toUpperCase()),el('strong',null,x.name));left.append(head2,el('div',n.days<=LEAD[x.type]?'muted warn':'muted',t('types')[x.type]+' · '+when+' · '+n.date.toLocaleDateString(lang)));
   r.append(left,el('div',null,x.price?money(x.price,x.cur)+(x.type==='sub'?' / '+t(x.per):''):''));
   c.append(r,button(t('done')[x.type],()=>finish(x),'small'),button(t('cal'),()=>calendar(x),'small'));
   if(x.type==='sub')c.append(button(t('how'),()=>cancel(x),'small'),button(t('toggle'),()=>{x.per={month:'year',year:'week',week:'month'}[x.per];store();home();},'small'));
   c.append(button(t('del'),()=>{items=items.filter(i=>i!==x);store();home();},'small'));nodes.push(c);}}
- nodes.push(el('p','muted',t('how2')),subsLink('btn'),button(t('shot'),()=>file.click(),'main'),button(t('manual'),()=>form({})));
+ nodes.push(el('p','muted',t('how2')),subsLink('btn'),button(t('shot'),()=>file.click(),'main'),button(t('manual'),()=>form({})),button(t('backup'),backup),restoreButton());
  screen(t('title'),...nodes);}
 
 function finish(x){const value=x.type==='doc'?0:x.price*(x.type==='sub'?mult[x.per]:1);
@@ -143,13 +179,13 @@ function findDate(text){
  if(m=text.match(/\b(\d{1,2})\.(\d{1,2})\.(20\d\d)\b/))return make(+m[3],m[2]-1,+m[1]);
  if(m=text.match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? (\d{1,2}),? (20\d\d)/i))return make(+m[3],MONTHS.indexOf(m[1].toLowerCase()),+m[2]);
  if(m=text.match(/\b(\d{1,2}) (jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? (20\d\d)/i))return make(+m[3],MONTHS.indexOf(m[2].toLowerCase()),+m[1]);
- if(m=text.match(/(\d{1,4})[\s-]*(?:days?|дн|день|дня|дней)/i)){const x=today();x.setDate(x.getDate()+ +m[1]);return iso(x);}
+ if(m=text.match(/(\d{1,4})[\s-]*(?:days?|дн|день|дня|дней|gün|días?)/i)){const x=today();x.setDate(x.getDate()+ +m[1]);return iso(x);}
  return listDate(text);}
 function parse(text){
  const lines=text.split('\n').map(x=>x.trim()).filter(x=>x.length>1);
  const out={name:(lines[0]||'').slice(0,40),date:findDate(text)};
- out.type=/штраф|\bfine\b|penalty|c[əe]rim[əe]/i.test(text)?'bill':/warranty|guarantee|гаранти/i.test(text)?'war':/passport|insurance|policy|licen[cs]e|паспорт|страхов|удостоверен/i.test(text)?'doc':/return|refund|возврат|вернуть/i.test(text)?'ret':/subscri|trial|per (week|month|year)|\/(wk|mo|yr)|подписк|пробн/i.test(text)?'sub':/invoice|bill|fine|due|счет|счёт|штраф|оплатить/i.test(text)?'bill':'sub';
- const m=text.match(/([$€£₽₼])\s?(\d+(?:[.,]\d{1,2})?)/)||text.match(/(\d+(?:[.,]\d{1,2})?)\s?([$€£₽₼]|USD|EUR|AZN|RUB|руб|манат)/i);
+ out.type=/штраф|\bfine\b|penalty|c[əe]rim[əe]|trafik cezas|\bmulta\b/i.test(text)?'bill':/warranty|guarantee|гаранти|zəmanət|garant/i.test(text)?'war':/passport|insurance|policy|licen[cs]e|паспорт|страхов|удостоверен|pasport|sığorta|sigorta|ehliyet|pasaporte|\bseguro\b/i.test(text)?'doc':/return|refund|возврат|вернуть|qaytar|\biade\b|devoluci/i.test(text)?'ret':/subscri|trial|per (week|month|year)|\/(wk|mo|yr)|подписк|пробн|abunə|abonelik|suscrip|deneme|sınaq|prueba/i.test(text)?'sub':/invoice|bill|fine|due|счет|счёт|штраф|оплатить/i.test(text)?'bill':'sub';
+ const m=text.match(/([$€£₽₼₺])\s?(\d+(?:[.,]\d{1,2})?)/)||text.match(/(\d+(?:[.,]\d{1,2})?)\s?([$€£₽₼₺]|USD|EUR|AZN|RUB|TRY|TL|руб|манат)/i);
  if(m){const first=isNaN(m[1][0]);out.cur=(first?m[1]:m[2]).toUpperCase().replace('РУБ','₽').replace('МАНАТ','AZN');out.price=parseFloat((first?m[2]:m[1]).replace(',','.'));
   const near=text.slice(m.index,m.index+60);out.per=/week|wk|нед/i.test(near)?'week':/year|yr|annual|год/i.test(near)?'year':'month';}
  return out;}
@@ -159,13 +195,13 @@ async function prepare(img){
  const data=g.getImageData(0,0,c.width,c.height),px=data.data;let sum=0;for(let i=0;i<px.length;i+=4)sum+=px[i]*.3+px[i+1]*.59+px[i+2]*.11;
  const dark=sum/(px.length/4)<110;for(let i=0;i<px.length;i+=4){let v=px[i]*.3+px[i+1]*.59+px[i+2]*.11;if(dark)v=255-v;px[i]=px[i+1]=px[i+2]=v;}
  g.putImageData(data,0,0);return c;}
-const DEAD=/ист[её]к|истекае|окончил|отмен[её]н|expire|cancell?ed/i,RENEW=/возобнов|продл[ия]|следующ|спиш|заканчивается|renew|next billing|trial ends/i;
-const HEADER=/^(активн|неактивн|подписки|active|inactive|subscriptions)/i;
-const STEMS=['янв|jan','фев|feb','мар|mar','апр|apr','мая|май|may','июн|jun','июл|jul','авг|aug','сен|sep','окт|oct','ноя|nov','дек|dec'];
+const DEAD=/ист[её]к|истекае|окончил|отмен[её]н|expire|cancell?ed|bitib|bitdi|ləğv edil|süresi dol|sona erdi|iptal edil|caducad|caducó|venció|cancelad|expirad|expiró/i,RENEW=/возобнов|продл[ия]|следующ|спиш|заканчивается|renew|next billing|trial ends|yenilən|növbəti|yenilen|sonraki|renueva|renovará|próximo|se cobra/i;
+const HEADER=/^(активн|неактивн|подписки|active|inactive|subscriptions|activas|inactiv|suscripciones|aktivlər|qeyri|abunəliklər|aktif|etkin|abonelikler)/i;
+const STEMS=['янв|jan|yan|oca|ene','фев|feb|fev|şub','мар|mar','апр|apr|nis|abr','мая|май|may','июн|jun|iyn|iyun|haz','июл|jul|iyl|iyul|tem','авг|aug|avq|ağu|ago','сен|sep|sen|eyl','окт|oct|okt|eki','ноя|nov|noy|kas','дек|dec|dek|ara|dic'];
 function listDate(text){
  const word='('+STEMS.join('|')+')';let m,day,name;text=text.replace(/[^\p{L}\d ]+/gu,' ').replace(/\s+/g,' ');
- if(m=text.match(new RegExp('(\\d{1,2})\\s*'+word,'i'))){day=+m[1];name=m[2];}
- else if(m=text.match(new RegExp(word+'[a-zа-я]*\\.?\\s+(\\d{1,2})','i'))){day=+m[2];name=m[1];}
+ if(m=text.match(new RegExp('(\\d{1,2})\\s*(?:de\\s+)?'+word,'iu'))){day=+m[1];name=m[2];}
+ else if(m=text.match(new RegExp(word+'\\p{L}*\\s+(\\d{1,2})','iu'))){day=+m[2];name=m[1];}
  else return'';
  const month=STEMS.findIndex(x=>x.split('|').includes(name.toLowerCase()));
  const d=new Date(today().getFullYear(),month,day);if(d<today())d.setFullYear(d.getFullYear()+1);
@@ -174,7 +210,7 @@ function parseList(lines,width){
  const rows=lines.map(l=>{const words=l.words.filter(w=>w.bbox.x0>=width*.17);
   const right=words.filter(w=>w.bbox.x0>=width*.65).map(w=>w.text).join(' ');
   const price=right.match(/\d+[.,]\d{2}/);
-  return{price:price?parseFloat(price[0].replace(',','.')):0,cur:/€/.test(right)?'€':/₽|руб/i.test(right)?'₽':/₼|AZN/i.test(right)?'₼':/£/.test(right)?'£':'$',
+  return{price:price?parseFloat(price[0].replace(',','.')):0,cur:/€/.test(right)?'€':/₽|руб/i.test(right)?'₽':/₼|AZN/i.test(right)?'₼':/£/.test(right)?'£':/₺|TL\b/.test(right)?'₺':'$',
    text:words.filter(w=>!price||w.bbox.x0<width*.65).map(w=>w.text).join(' ').replace(/[>›]\s*$/,'').trim()};});
  const found=[];let dead=0,from=0;
  rows.forEach((row,i)=>{
@@ -191,7 +227,7 @@ async function read(images){
  if(!Array.isArray(images))images=[images];
  screen(t('title'),el('p',null,t('reading')));
  try{const found=[];let dead=0,single;
-  const worker=await Tesseract.createWorker(['eng','rus']);
+  const worker=await Tesseract.createWorker(['eng','rus',...({az:['aze'],tr:['tur'],es:['spa']}[lang]||[])]);
   for(const img of images){const canvas=await prepare(img),{data}=await worker.recognize(canvas);const list=parseList(data.lines,canvas.width);
    if(list.found.length||list.dead){found.push(...list.found);dead+=list.dead;}else single=parse(data.text);}
   await worker.terminate();
@@ -218,7 +254,7 @@ function form(p,note){
  const type=field(t('type'),sel(Object.entries(t('types')),p.type||'sub'));
  const name=field(t('name'),inp('text',p.name));
  const price=field(t('price'),inp('number',p.price));
- const cur=field(t('cur'),sel(['$','€','£','₽','₼','USD','EUR','AZN','RUB'].map(c=>[c,c]),p.cur||'$'));
+ const cur=field(t('cur'),sel(['$','€','£','₽','₼','₺','USD','EUR','AZN','RUB','TRY','TL'].map(c=>[c,c]),p.cur||'$'));
  const per=field(t('per'),sel(['week','month','year'].map(k=>[k,t(k)]),p.per||'month'));
  const date=field(t('date'),inp('date',p.date));
  const upd=()=>{per.hidden=per.label.hidden=type.value!=='sub';};type.onchange=upd;upd();
@@ -237,7 +273,7 @@ function cancel(x){
  const android=/android/i.test(navigator.userAgent),box=el('div','card'),ol=el('ol');(android?t('and'):t('ios')).forEach(s=>ol.append(el('li',null,s)));box.append(ol,el('div','muted',t('site')));
  const link=subsLink('btn main');
  screen(t('how')+': '+x.name,box,link,button(t('done').sub,()=>finish(x)),button(t('back'),home));}
-home();
+localStorage.seen||items.length?home():welcome();
 </script>
 </body>
 </html>
