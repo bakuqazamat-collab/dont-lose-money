@@ -53,6 +53,7 @@ button:active{transform:scale(.97)}
 .barrow{display:grid;grid-template-columns:42px 1fr auto;gap:8px;align-items:center;font-size:13px;margin-top:6px}.track{height:10px;border-radius:5px;background:var(--line)}.track i{display:block;height:100%;border-radius:5px;background:var(--acc)}
 .dot{font-size:12px}
 .shot{display:block;max-width:100%;max-height:50vh;margin:8px auto;border-radius:8px}
+.shot.story{max-height:58vh;border-radius:18px}
 .themes{display:flex;gap:8px;align-items:center;margin-bottom:12px}
 .dot{width:30px;height:30px;margin:0;padding:0;border-radius:50%;border:2px solid var(--line)}
 .dot[aria-pressed=true]{border-color:var(--ink)}
@@ -170,17 +171,48 @@ function cutScreen(){const subs=items.filter(x=>x.type==='sub'&&x.price>0),total
   c.append(r,button((x.rare?'😴 '+p('rare'):'👍 '+p('used')),()=>{x.rare=!x.rare;store();cutScreen();},'small'));
   if(x.rare)c.append(button(t('done').sub,()=>finish(x),'small'));nodes.push(c);}
  screen(p('cut'),...nodes,button(t('back'),home,'main'));}
+const SHARE={
+en:{gift:'Share and get a month of Pro free',send:'Share the picture',once:'The gift is given once.',got:'A month of Pro is yours!',until:d=>'Pro is a gift until '+d,saved:'I saved',year:'a year',none:'I do not overpay anymore',check:'Check your subscriptions',ranks:['Money watcher','Money guard','Money master'],phone:'The picture was downloaded. The gift works when you share from a phone.'},
+ru:{gift:'Поделись и получи месяц Pro в подарок',send:'Поделиться картинкой',once:'Подарок даётся один раз.',got:'Месяц Pro твой!',until:d=>'Pro в подарок до '+d,saved:'Я сберёг',year:'в год',none:'Я больше не переплачиваю',check:'Проверь свои подписки',ranks:['Дозорный денег','Страж денег','Мастер денег'],phone:'Картинка скачана. Подарок даётся, когда делишься с телефона.'},
+az:{gift:'Paylaş və bir ay Pro hədiyyə al',send:'Şəkli paylaş',once:'Hədiyyə bir dəfə verilir.',got:'Bir aylıq Pro sənindir!',until:d=>'Pro hədiyyədir, '+d+' tarixinədək',saved:'Qənaət etdim',year:'ildə',none:'Artıq pul ödəmirəm',check:'Abunəliklərini yoxla',ranks:['Pul gözətçisi','Pul keşikçisi','Pul ustası'],phone:'Şəkil yükləndi. Hədiyyə telefondan paylaşanda verilir.'},
+tr:{gift:'Paylaş, bir ay Pro hediye al',send:'Resmi paylaş',once:'Hediye bir kez verilir.',got:'Bir aylık Pro senin!',until:d=>'Pro hediyen '+d+' tarihine kadar',saved:'Biriktirdim',year:'yılda',none:'Artık fazla ödemiyorum',check:'Aboneliklerini kontrol et',ranks:['Para gözcüsü','Para bekçisi','Para ustası'],phone:'Resim indirildi. Hediye telefondan paylaşınca verilir.'},
+es:{gift:'Comparte y llévate un mes de Pro gratis',send:'Compartir la imagen',once:'El regalo se da una sola vez.',got:'¡Un mes de Pro para ti!',until:d=>'Pro de regalo hasta el '+d,saved:'He ahorrado',year:'al año',none:'Ya no pago de más',check:'Revisa tus suscripciones',ranks:['Vigía del dinero','Guardián del dinero','Maestro del dinero'],phone:'Imagen descargada. El regalo se da al compartir desde el teléfono.'}};
+for(const k in SHARE)Object.assign(PRO[k],SHARE[k]);
+const SITE='https://bakuqazamat-collab.github.io/dont-lose-money/';
+const giftActive=()=>(localStorage.gift||'')>=iso(today());
+// story-sized picture people can put on their status
+async function card(){const c=el('canvas');c.width=1080;c.height=1920;const g=c.getContext('2d'),total=Object.values(saved).reduce((a,b)=>a+b,0);
+ const bg=g.createLinearGradient(0,0,1080,1920);bg.addColorStop(0,'#1f8f63');bg.addColorStop(1,'#06281c');g.fillStyle=bg;g.fillRect(0,0,1080,1920);
+ g.globalAlpha=.08;g.strokeStyle='#fff';g.lineWidth=40;for(const[x,y,r]of[[90,260,210],[1010,720,270],[120,1560,290]]){g.beginPath();g.arc(x,y,r,0,7);g.stroke();}g.globalAlpha=1;
+ g.textAlign='center';g.textBaseline='middle';
+ const write=(text,y,size,color,weight)=>{g.fillStyle=color;do g.font=(weight||700)+' '+size+'px system-ui,sans-serif';while(g.measureText(text).width>980&&(size-=4)>20);g.fillText(text,540,y);};
+ const icon=new Image();icon.src='icon-512.png';await icon.decode();g.save();g.beginPath();g.roundRect(420,150,240,240,54);g.clip();g.drawImage(icon,420,150,240,240);g.restore();
+ write(t('title'),470,64,'#fff');
+ write(total?'🤑':'😎',700,260,'#fff');
+ if(total){write(p('saved'),940,80,'#bfffd9');write(sums(saved),1100,190,'#ffd65a',900);write(p('year'),1240,80,'#bfffd9');}
+ else write(p('none'),1080,90,'#ffd65a',900);
+ const rank=p('ranks')[total>=500?2:total>=100?1:0];g.fillStyle='rgba(255,255,255,.14)';g.beginPath();g.roundRect(140,1360,800,130,65);g.fill();write('🏆 '+rank,1428,60,'#fff');
+ write(p('check'),1650,62,'#fff');write(SITE.replace('https://','').replace(/\/$/,''),1750,40,'#bfffd9',500);
+ return c;}
+async function share(){const c=await card(),blob=await new Promise(f=>c.toBlob(f,'image/png')),file=new File([blob],'dont-lose-money.png',{type:'image/png'});
+ const preview=el('img','shot story');preview.src=c.toDataURL('image/jpeg',.8);const gift=!localStorage.giftUsed;
+ const send=async()=>{if(!(navigator.canShare&&navigator.canShare({files:[file]}))){const a=el('a');a.href=URL.createObjectURL(blob);a.download=file.name;a.click();if(gift)alert(p('phone'));return;}
+  try{await navigator.share({files:[file],text:p('check')+' '+SITE});}catch(e){return;}
+  if(gift)grant();};
+ screen(p('send'),preview,...(gift?[el('p',null,'🎁 '+p('gift')+'. '+p('once'))]:[]),button(p('send'),send,'main'),button(t('back'),home));}
+function grant(){const d=today();d.setMonth(d.getMonth()+1);localStorage.giftUsed='1';localStorage.gift=iso(d);pro=true;items.push(...pending);pending=[];store();home();
+ overlay('🎁',p('got'),close=>[el('p','muted',p('until')(d.toLocaleDateString(lang))),button(t('great'),close,'main')],true);}
 const FREE=5;
-let pro=localStorage.pro==='1',pending=load('pending',[]);
+let pro=localStorage.pro==='1'||giftActive(),pending=load('pending',[]);
 if(!pro&&theme!=='plain')setTheme('plain');
 const used=()=>items.filter(i=>!i.demo).length;
 const p=k=>PRO[lang][k];
 function proScreen(){const box=el('div','card welcome'),ul=el('ul','features');p('features').forEach(f=>ul.append(el('li',null,f)));
- box.append(el('div','face','⭐'),el('h1',null,'Pro'),el('p',null,p('price')),ul);
+ box.append(el('div','face','⭐'),el('h1',null,'Pro'),el('p',null,p('price')),ul);if(giftActive())box.append(el('p','muted','🎁 '+p('until')(new Date(localStorage.gift+'T00:00').toLocaleDateString(lang))));
  if(!pro&&pending.length)box.append(el('p','warn',p('full')+'. '+p('waiting')(pending.length)));
- screen(t('title'),box,button(p(pro?'off':'on'),()=>pro?proOff():proOn(),pro?'':'main'),button(t('back'),home));}
+ screen(t('title'),box,...(!pro&&!localStorage.giftUsed?[button('🎁 '+p('gift'),share)]:[]),button(p(pro?'off':'on'),()=>pro?proOff():proOn(),pro?'':'main'),button(t('back'),home));}
 function proOn(){pro=true;localStorage.pro='1';items.push(...pending);pending=[];store();home();overlay('⭐',p('onTitle'),close=>[button(t('great'),close,'main')],true);}
-function proOff(){pro=false;localStorage.removeItem('pro');setTheme('plain');home();}
+function proOff(){pro=false;localStorage.removeItem('pro');localStorage.removeItem('gift');setTheme('plain');home();}
 const locked=(text,fn)=>button((pro?'':'🔒 ')+text,pro?fn:proScreen);
 function allReminders(){const own=items.filter(i=>!i.demo);if(own.length)return calendar(...own);overlay('🗓️',p('demoCal'),close=>[button(t('great'),close,'main')]);}
 function report(){const from=today(),end=new Date(from.getFullYear(),from.getMonth()+12,0),months=[],curs=new Set();
@@ -235,7 +267,7 @@ function home(){
  const hero=summary('saved hero',t('savedSum'),sums(saved)),left=el('div'),total=Object.values(saved).reduce((a,b)=>a+b,0);
  left.append(...hero.childNodes);if(total>0)left.append(el('div','muted',p('savedNote')));hero.append(left,el('div','pig',total>=500?'🏆':total>=100?'💰':total>0?THEMES[theme].face:'💵'));
  const nodes=[picker(),hero];
- if(Object.keys(saved).length)nodes.push(button(t('share'),share));
+ if(list.length){if(!localStorage.giftUsed&&!pro)nodes.push(button('🎁 '+p('gift'),share));else if(Object.keys(saved).length)nodes.push(button(t('share'),share));}
  const year={},month={};list.filter(i=>i.x.type==='sub').forEach(i=>{const v=i.x.price*mult[i.x.per];year[i.x.cur]=(year[i.x.cur]||0)+v;month[i.x.cur]=(month[i.x.cur]||0)+v/12;});
  if(Object.keys(year).length){const c=summary('cost',t('cost'),sums(year)+' '+t('perYear'));c.append(el('div','muted',sums(month)+' '+t('perMonth')));nodes.push(c);}
  nodes.push(summary('risk',t('riskSum'),sums(risk)));
@@ -267,8 +299,6 @@ function finish(x){const value=x.type==='doc'?0:x.price*(x.type==='sub'?mult[x.p
    if(x.type==='sub'){big.append(' '+t('perYear'));list.push(el('p','muted',x.name+': '+money(x.price,x.cur)+' / '+t(x.per)+' × '+mult[x.per]));}
    if(x.demo)list.push(el('p','muted',p('demoNote')));else list.push(button(t('share'),share));}
   list.push(button(t('great'),close,'main'));return list;},true);}
-async function share(){const text=t('shareText')(sums(saved));
- try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);alert(t('copied'));}}catch(e){}}
 const MONTHS=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
 function findDate(text){
  const make=(y,m,d)=>{const x=new Date(y,m,d);return x.getMonth()===m?iso(x):'';};
